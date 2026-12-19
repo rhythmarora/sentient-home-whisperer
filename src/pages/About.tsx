@@ -337,28 +337,6 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Diksha Sinha */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="border border-border rounded-sm p-6"
-            >
-              <div className="aspect-[3/4] border-2 border-dashed border-primary/50 rounded-sm flex flex-col items-center justify-center gap-3 bg-primary/5 mb-6">
-                <Camera className="w-6 h-6 text-primary/60" />
-                <span className="font-body text-sm text-primary/80 tracking-wide font-medium">Diksha Sinha — Photo</span>
-                <span className="font-body text-[10px] text-muted-foreground uppercase tracking-widest">Replace before launch</span>
-              </div>
-              <h3 className="font-display text-xl md:text-2xl font-medium mb-1">Diksha Sinha</h3>
-              <p className="font-body text-sm text-primary tracking-wide mb-4">Residential Systems Designer</p>
-              <p className="font-body text-sm text-silver leading-relaxed">
-                Diksha holds CEDIA RP22 certification as a Residential Systems Designer — one of the most rigorous credentials in the industry for residential AV system design. She translates homeowner experiences and architectural intent into precise, buildable system designs that perform exactly as imagined.
-              </p>
-              <p className="mt-6 font-body text-xs text-muted-foreground leading-relaxed">
-                CEDIA RP22 Certified · CEDIA Certified Designer
-              </p>
-            </motion.div>
           </div>
         </div>
       </section>

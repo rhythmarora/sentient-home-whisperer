@@ -133,11 +133,6 @@ const team = [
     role: "Senior Sound Engineer",
     creds: "Calibration, room correction and reference-grade tuning across PMC, Meyer Sound and Trinnov systems.",
   },
-  {
-    name: "Diksha Sinha",
-    role: "Cinema Designer",
-    creds: "CEDIA RP22 Certified Designer. Acoustic modelling, sightlines and EASE simulation.",
-  },
 ];
 
 const stack = [
