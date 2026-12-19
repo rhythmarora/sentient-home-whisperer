@@ -643,7 +643,7 @@ export default function HomeTheatre() {
           <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-16">
             The people designing your cinema.
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {team.map((t, i) => (
               <motion.div
                 key={t.name}
@@ -653,7 +653,6 @@ export default function HomeTheatre() {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="border border-border rounded-sm bg-background/40 p-6"
               >
-                <div className="aspect-[4/5] bg-card/60 border border-border/50 rounded-sm mb-5" aria-hidden />
                 <h3 className="font-display text-xl font-medium mb-1">{t.name}</h3>
                 <p className="font-body text-[10px] tracking-[0.25em] uppercase text-primary mb-3">
                   {t.role}
