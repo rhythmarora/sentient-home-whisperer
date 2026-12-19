@@ -190,14 +190,11 @@ const stack = [
   "PMC",
   "Meyer Sound",
   "Trinnov",
-  "JBL Synthesis",
-  "Steinway Lyngdorf",
+  "Wharfedale",
   "Christie",
   "Barco",
   "SIM2",
-  "Stewart",
   "Lumagen",
-  "Control4",
   "Powersoft",
 ];
 
@@ -840,16 +837,19 @@ export default function HomeTheatre() {
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-8">
             The stack we trust
           </p>
-          <div className="flex flex-wrap justify-center gap-x-10 gap-y-4">
+          <ul aria-label="The stack we trust" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-10">
             {stack.map((s) => (
-              <span
+              <li
                 key={s}
-                className="font-display text-lg md:text-xl text-platinum/80 hover:text-foreground transition-colors"
+                className="flex flex-col items-center justify-center gap-4"
               >
-                {s}
-              </span>
+                <div className="flex h-16 w-full items-center justify-center">
+                  <img src={brandLogos[s]} alt={`${s} logo`} loading="lazy" className={`max-h-full max-w-[150px] w-full object-contain ${s === "Barco" ? "grayscale" : "brightness-0 invert"}`} />
+                </div>
+                <span className="font-body text-xs tracking-[0.08em] text-platinum/80">{s}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

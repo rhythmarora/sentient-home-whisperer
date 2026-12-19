@@ -48,6 +48,8 @@ import powersoftLogo from "@/assets/brands/powersoft.png";
 import proficientLogo from "@/assets/brands/proficient.svg";
 import voidLogo from "@/assets/brands/void.png";
 import avantgardeLogo from "@/assets/brands/avantgarde.svg";
+import christieLogo from "@/assets/brands/christie-logo.svg.asset.json";
+import barcoLogo from "@/assets/brands/barco-logo.svg.asset.json";
 
 export const brandLogos: Record<string, string> = {
   Quad: quadLogo,
@@ -101,4 +103,6 @@ export const brandLogos: Record<string, string> = {
   "Proficient Audio": proficientLogo,
   "Void Acoustics": voidLogo,
   "Avantgarde Acoustics": avantgardeLogo,
+  Christie: christieLogo.url,
+  Barco: barcoLogo.url,
 };
