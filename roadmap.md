@@ -1,0 +1,5 @@
+# Current tasks
+- [x] Keep footer address, phone and WhatsApp details.
+- [x] Add a slim fixed mobile call / WhatsApp bar.
+- [x] Open the mobile homepage with Bangalore home cinema and Experience Center messaging.
+- [x] Verify mobile and desktop presentation.

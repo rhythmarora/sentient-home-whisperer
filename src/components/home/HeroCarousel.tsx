@@ -11,6 +11,7 @@ import mcintoshHero from "@/assets/heroes/mcintosh-hero.jpg";
 import wharfedaleHero from "@/assets/heroes/wharfedale-hero.jpg";
 import sonosHero from "@/assets/heroes/sonos-hero.jpg";
 import crestronHero from "@/assets/heroes/crestron-hero.jpg";
+import cinemaHero from "@/assets/cinema/purple-room-hero.jpg";
 
 interface HeroSlide {
   title: string;
@@ -119,6 +120,7 @@ export default function HeroCarousel() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-void">
+      <img src={cinemaHero} alt="" className="absolute inset-0 h-full w-full object-cover md:hidden" />
       {/* Background image with crossfade */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -127,7 +129,7 @@ export default function HeroCarousel() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="absolute inset-0"
+          className="absolute inset-0 hidden md:block"
         >
           <img
             src={slide.heroImage}
@@ -144,6 +146,16 @@ export default function HeroCarousel() {
       <div className="absolute inset-0 bg-void/30" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
+        <div className="flex flex-col items-center text-center pt-24 pb-28 md:hidden">
+          <p className="font-body text-xs uppercase tracking-[0.2em] text-platinum mb-5">Qubix · Bangalore</p>
+          <h1 className="font-display text-4xl font-medium leading-[1.1] mb-5">Home cinema.<br />Extraordinary sound.<br />Designed for your home.</h1>
+          <p className="font-body text-base text-platinum max-w-sm leading-relaxed mb-8">Discover home theatre and high-end audio at our 12-zone Experience Center on Museum Road, Bangalore.</p>
+          <div className="flex flex-col items-center gap-4">
+            <Link to="/experience-center" className="inline-flex items-center px-8 py-3.5 font-body font-medium text-sm tracking-wider bg-white text-void rounded-full">Visit the Experience Center</Link>
+            <Link to="/home-theatre" className="font-body text-sm text-platinum underline underline-offset-4">Explore The Purple Room Cinema</Link>
+          </div>
+        </div>
+        <div className="hidden md:block">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={current}
@@ -196,10 +208,11 @@ export default function HeroCarousel() {
         >
           <ChevronRight className="w-5 h-5 text-silver" />
         </button>
+        </div>
       </div>
 
       {/* Dot indicators */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2.5">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex gap-2.5">
         {slides.map((_, i) => (
           <button
             key={i}
