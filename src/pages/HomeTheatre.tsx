@@ -30,7 +30,9 @@ import purpleRoomHero from "@/assets/cinema/purple-room-hero.jpg";
 import { brandLogos } from "@/data/brandLogos";
 import thxCertificate from "@/assets/credentials/rhythm-thx-video-calibration.png";
 import meyerCertificate from "@/assets/credentials/rhythm-meyer-constellation.png";
-import cediaLogo from "@/assets/credentials/cedia-logo.png.asset.json";
+import cediaCertified from "@/assets/credentials/cedia-certified.png.asset.json";
+import cediaRp22 from "@/assets/credentials/cedia-rp22.webp.asset.json";
+import cediaCpd from "@/assets/credentials/cedia-cpd.webp.asset.json";
 import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
 
 const pillars = [
@@ -51,14 +53,18 @@ const pillars = [
 const credentials = [
   "THX Certified Professional",
   "CEDIA Certified",
+  "CEDIA RP22 Designer",
+  "CEDIA CPD Educator",
   "PVA Certified",
   "Meyer Sound Constellation Certified",
   "Trinnov Certified",
 ];
 
-const credentialImages: Record<string, { src: string; certificate?: boolean }> = {
+const credentialImages: Record<string, { src: string; certificate?: boolean; originalColors?: boolean }> = {
   "THX Certified Professional": { src: thxCertificate, certificate: true },
-  "CEDIA Certified": { src: cediaLogo.url },
+  "CEDIA Certified": { src: cediaCertified.url, originalColors: true },
+  "CEDIA RP22 Designer": { src: cediaRp22.url, originalColors: true },
+  "CEDIA CPD Educator": { src: cediaCpd.url, originalColors: true },
   "PVA Certified": { src: pvaLogo.url },
   "Meyer Sound Constellation Certified": { src: meyerCertificate, certificate: true },
   "Trinnov Certified": { src: brandLogos.Trinnov },
@@ -78,15 +84,10 @@ function CredentialTicker() {
           src={credentialImages[c].src}
           alt={credentialImages[c].certificate ? `${c} — Rhythm Arora certificate` : `${c} organization logo`}
           loading="lazy"
-          className={`max-h-full w-full object-contain ${credentialImages[c].certificate ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
+          className={`max-h-full w-full object-contain ${credentialImages[c].certificate || credentialImages[c].originalColors ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
         />
       </div>
       <span className="font-body text-xs font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">{c}</span>
-      {c === "CEDIA Certified" && (
-        <span className="font-body text-xs text-muted-foreground leading-relaxed">
-          RP22 Designer · RP32 Designer<br />CPD Educator
-        </span>
-      )}
     </li>
   ));
 
