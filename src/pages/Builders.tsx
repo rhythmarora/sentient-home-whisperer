@@ -109,7 +109,7 @@ export default function Builders() {
     <Layout>
       <SEO title="For Builders & Developers" description="Partner with Qubix for scalable smart home technology across residential towers and villa projects. Pre-wiring, model flats, and enterprise integration." path="/builders" />
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-28 md:pb-16 md:min-h-[60svh] flex items-center justify-center px-6 overflow-hidden">
         {/* Rotating hero backgrounds */}
         <AnimatePresence mode="wait">
           <motion.img

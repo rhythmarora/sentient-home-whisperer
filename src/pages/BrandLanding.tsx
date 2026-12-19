@@ -195,7 +195,7 @@ function BrandHero({ brand }: { brand: typeof brandPages[string] }) {
   }, [slideshow]);
 
   return (
-    <section className="pt-28 pb-20 px-6 relative overflow-hidden min-h-[80vh] flex items-center">
+    <section className="pt-28 pb-16 px-6 relative overflow-hidden md:min-h-[60svh] flex items-center">
       {slideshow && slideshow.length > 0 ? (
         <div className="absolute inset-0">
           {slideshow.map((src, i) => (

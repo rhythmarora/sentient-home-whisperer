@@ -90,7 +90,7 @@ export default function Architects() {
       <SEO title="For Architects & Designers" description="Qubix integrates sound, light, and control into your architectural vision — invisibly and precisely. Collaborate with us from schematic to handover." path="/architects" />
 
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-28 md:pb-16 md:min-h-[60svh] flex items-center justify-center px-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-card/50 to-background" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-primary/5 blur-[200px]" />
         <motion.div

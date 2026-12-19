@@ -366,14 +366,14 @@ export default function HomeTheatre() {
       />
 
       {/* Hero */}
-      <section className="relative h-screen w-full overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 md:min-h-[68svh] flex items-center justify-center w-full overflow-hidden">
         <img
           src={caseStudyAuditorium}
           alt="Private home cinema in Bangalore designed and built by Qubix — red velvet acoustic panels, tiered red leather recliners, dipped-floor geometry"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background" />
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

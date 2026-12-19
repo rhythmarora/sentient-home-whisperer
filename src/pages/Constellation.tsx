@@ -174,7 +174,7 @@ export default function Constellation() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 md:min-h-[68svh] flex items-center justify-center px-6 overflow-hidden">
         <div className="absolute inset-0">
           <video
             autoPlay

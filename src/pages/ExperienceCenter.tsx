@@ -19,7 +19,7 @@ export default function ExperienceCenter() {
     <Layout>
       <SEO title="Experience Center" description="Visit the Qubix Experience Center in Bangalore — demo luxury AV, home automation, private cinema, and smart home technology." path="/experience-center" />
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center px-6">
+      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 md:min-h-[68svh] flex items-center justify-center px-6">
         {/* Video Background */}
         <div className="absolute inset-0">
           <video

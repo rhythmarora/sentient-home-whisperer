@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Shorten opening sections on the homepage, Cinema, Experience Center, Constellation, brands, Builders and Architects; verify desktop and phone layouts.
 - [x] Keep footer address, phone and WhatsApp details.
 - [x] Add a slim fixed mobile call / WhatsApp bar.
 - [x] Open the mobile homepage with Bangalore home cinema and Experience Center messaging.
