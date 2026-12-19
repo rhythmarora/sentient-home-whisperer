@@ -31,6 +31,10 @@ import {
 } from "@/components/ui/accordion";
 import caseStudyAuditorium from "@/assets/cinema/case-study-auditorium.jpg";
 import purpleRoomHero from "@/assets/cinema/purple-room-hero.jpg";
+import privateTheatre from "@/assets/rooms/private-theatre.jpg";
+import cinemaScreen from "@/assets/experiences/cinema.jpg";
+import cinemaSeating from "@/assets/cinema/cine-room.jpg";
+import pmcDolbyAtmos from "@/assets/brands/pmc-dolby-atmos.png";
 import { brandLogos } from "@/data/brandLogos";
 import thxCertificate from "@/assets/credentials/rhythm-thx-video-calibration.png";
 import meyerCertificate from "@/assets/credentials/rhythm-meyer-constellation.png";
@@ -211,31 +215,49 @@ const highlights = [
   {
     icon: Sparkles,
     title: "Premium interior design",
+    image: privateTheatre,
+    imageAlt: "Home cinema interior with a star ceiling and warm architectural lighting",
+    imagePosition: "center",
     body: "Bespoke acoustic finishes in velvet, leather, micro-perforated wood and stone — designed with your architect, not against them.",
   },
   {
     icon: Armchair,
     title: "Reference cinema seating",
+    image: cinemaSeating,
+    imageAlt: "Reclining cinema seats facing a private projection screen",
+    imagePosition: "center 70%",
     body: "Motorised recliners, tiered risers and dipped floors. Italian leather, electric headrests, integrated tray tables and side lighting.",
   },
   {
     icon: Tv,
     title: "Wall-sized projection screen",
+    image: cinemaScreen,
+    imageAlt: "Large projection screen at the front of a dedicated home cinema",
+    imagePosition: "center",
     body: "Screen size, viewing angles and speaker integration designed together, so the picture feels immersive from every seat.",
   },
   {
     icon: Projector,
     title: "Projection & picture calibration",
+    image: purpleRoomHero,
+    imageAlt: "Projected film in The Purple Room cinema",
+    imagePosition: "center 40%",
     body: "Christie and SIM2 projection, Sony BRAVIA displays and Lumagen processing — selected for your room and calibrated for natural colour and contrast.",
   },
   {
     icon: Volume2,
     title: "Soundproofed acoustic shell",
+    image: caseStudyAuditorium,
+    imageAlt: "Acoustic wall finishes in the Bangalore cinema case study",
+    imagePosition: "left center",
     body: "Acoustic treatment and sound isolation designed around your home, controlling reflections and reducing disturbance to neighbouring rooms.",
   },
   {
     icon: Speaker,
     title: "Dolby Atmos immersive sound",
+    image: pmcDolbyAtmos,
+    imageAlt: "PMC speakers in a Dolby Atmos immersive sound installation",
+    imagePosition: "center",
     body: "Immersive sound with PMC, Meyer Sound or Wharfedale, REL bass and Trinnov calibration — specified around your seating and listening experience.",
   },
 ];
@@ -470,7 +492,7 @@ export default function HomeTheatre() {
           <p className="font-body text-sm md:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-10">
             We design the complete experience — not just the equipment. Your room and brief determine the final specification and scope.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 border border-border rounded-sm overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {highlights.map((h, i) => {
               const Icon = h.icon;
               return (
@@ -480,9 +502,20 @@ export default function HomeTheatre() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="bg-background/80 p-8 lg:p-10"
+                  className="bg-background/80 border border-border rounded-sm overflow-hidden"
                 >
-                  <div className="flex items-center gap-3 mb-5">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={h.image}
+                      alt={h.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: h.imagePosition }}
+                    />
+                  </div>
+                  <div className="p-6 lg:p-7">
+                  <div className="flex items-center gap-3 mb-4">
                     <span className="font-display text-xs text-primary/60 tracking-widest">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -493,6 +526,7 @@ export default function HomeTheatre() {
                   <p className="font-body text-sm text-muted-foreground leading-relaxed">
                     {h.body}
                   </p>
+                  </div>
                 </motion.div>
               );
             })}
