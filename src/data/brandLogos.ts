@@ -50,6 +50,8 @@ import voidLogo from "@/assets/brands/void.png";
 import avantgardeLogo from "@/assets/brands/avantgarde.svg";
 import christieLogo from "@/assets/brands/christie-logo.svg.asset.json";
 import barcoLogo from "@/assets/brands/barco-logo.svg.asset.json";
+import relLogo from "@/assets/brands/rel-logo.svg.asset.json";
+import sonyBraviaLogo from "@/assets/brands/sony-bravia-mark.png.asset.json";
 
 export const brandLogos: Record<string, string> = {
   Quad: quadLogo,
@@ -105,4 +107,6 @@ export const brandLogos: Record<string, string> = {
   "Avantgarde Acoustics": avantgardeLogo,
   Christie: christieLogo.url,
   Barco: barcoLogo.url,
+  "REL (Subwoofer)": relLogo.url,
+  "Sony BRAVIA": sonyBraviaLogo.url,
 };

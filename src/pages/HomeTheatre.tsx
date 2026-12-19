@@ -192,7 +192,8 @@ const stack = [
   "Trinnov",
   "Wharfedale",
   "Christie",
-  "Barco",
+  "REL (Subwoofer)",
+  "Sony BRAVIA",
   "SIM2",
   "Lumagen",
   "Powersoft",
@@ -844,7 +845,7 @@ export default function HomeTheatre() {
                 className="flex flex-col items-center justify-center gap-4"
               >
                 <div className="flex h-16 w-full items-center justify-center">
-                  <img src={brandLogos[s]} alt={`${s} logo`} loading="lazy" className={`max-h-full max-w-[150px] w-full object-contain ${s === "Barco" ? "grayscale" : "brightness-0 invert"}`} />
+                  <img src={brandLogos[s]} alt={`${s} logo`} loading="lazy" className="max-h-full max-w-[150px] w-full object-contain brightness-0 invert" />
                 </div>
                 <span className="font-body text-xs tracking-[0.08em] text-platinum/80">{s}</span>
               </li>
