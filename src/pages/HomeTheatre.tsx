@@ -32,8 +32,6 @@ import thxCertificate from "@/assets/credentials/rhythm-thx-video-calibration.pn
 import meyerCertificate from "@/assets/credentials/rhythm-meyer-constellation.png";
 import cediaLogo from "@/assets/credentials/cedia-logo.png.asset.json";
 import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
-import control4Logo from "@/assets/credentials/control4-logo.webp.asset.json";
-import dolbyLogo from "@/assets/credentials/dolby-logo.svg.asset.json";
 
 const pillars = [
   {
@@ -59,9 +57,6 @@ const credentials = [
   "PVA Certified",
   "Meyer Sound Constellation Certified",
   "Trinnov Certified",
-  "Dolby Atmos Designer",
-  "Crestron",
-  "Control4",
 ];
 
 const credentialImages: Record<string, { src: string; certificate?: boolean }> = {
@@ -73,9 +68,6 @@ const credentialImages: Record<string, { src: string; certificate?: boolean }> =
   "PVA Certified": { src: pvaLogo.url },
   "Meyer Sound Constellation Certified": { src: meyerCertificate, certificate: true },
   "Trinnov Certified": { src: brandLogos.Trinnov },
-  "Dolby Atmos Designer": { src: dolbyLogo.url },
-  Crestron: { src: brandLogos.Crestron },
-  Control4: { src: control4Logo.url },
 };
 
 const stages = [
