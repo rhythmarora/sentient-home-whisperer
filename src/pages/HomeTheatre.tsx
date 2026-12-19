@@ -415,16 +415,18 @@ export default function HomeTheatre() {
           <p className="font-body text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-14">
             Most home cinema vendors hold one or two of these. Our team holds all of them.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
+          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-center">
             {credentials.map((c) => (
-              <span
+              <li
                 key={c}
-                className="font-body text-xs md:text-sm tracking-[0.15em] uppercase text-platinum/80 hover:text-foreground transition-colors border border-border rounded-full px-4 py-2"
+                className="flex min-h-36 md:min-h-40 items-center justify-center border border-border bg-background/60 rounded-sm px-5 py-6"
               >
-                {c}
-              </span>
+                <span className="font-body text-sm md:text-base font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">
+                  {c}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
