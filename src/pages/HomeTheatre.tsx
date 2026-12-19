@@ -27,6 +27,13 @@ import {
 } from "@/components/ui/accordion";
 import caseStudyAuditorium from "@/assets/cinema/case-study-auditorium.jpg";
 import purpleRoomHero from "@/assets/cinema/purple-room-hero.jpg";
+import { brandLogos } from "@/data/brandLogos";
+import thxCertificate from "@/assets/credentials/rhythm-thx-video-calibration.png";
+import meyerCertificate from "@/assets/credentials/rhythm-meyer-constellation.png";
+import cediaLogo from "@/assets/credentials/cedia-logo.png.asset.json";
+import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
+import control4Logo from "@/assets/credentials/control4-logo.webp.asset.json";
+import dolbyLogo from "@/assets/credentials/dolby-logo.svg.asset.json";
 
 const pillars = [
   {
@@ -56,6 +63,20 @@ const credentials = [
   "Crestron",
   "Control4",
 ];
+
+const credentialImages: Record<string, { src: string; certificate?: boolean }> = {
+  "THX Certified Professional": { src: thxCertificate, certificate: true },
+  "CEDIA Certified": { src: cediaLogo.url },
+  "CEDIA RP22 Designer": { src: cediaLogo.url },
+  "CEDIA RP32 Designer": { src: cediaLogo.url },
+  "CEDIA CPD Educator": { src: cediaLogo.url },
+  "PVA Certified": { src: pvaLogo.url },
+  "Meyer Sound Constellation Certified": { src: meyerCertificate, certificate: true },
+  "Trinnov Certified": { src: brandLogos.Trinnov },
+  "Dolby Atmos Designer": { src: dolbyLogo.url },
+  Crestron: { src: brandLogos.Crestron },
+  Control4: { src: control4Logo.url },
+};
 
 const stages = [
   {
@@ -419,9 +440,17 @@ export default function HomeTheatre() {
             {credentials.map((c) => (
               <li
                 key={c}
-                className="flex min-h-36 md:min-h-40 items-center justify-center border border-border bg-background/60 rounded-sm px-5 py-6"
+                className="flex flex-col items-center justify-center gap-5 border border-border bg-background/60 rounded-sm px-4 md:px-5 py-6"
               >
-                <span className="font-body text-sm md:text-base font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">
+                <div className="flex h-28 md:h-32 w-full items-center justify-center">
+                  <img
+                    src={credentialImages[c].src}
+                    alt={credentialImages[c].certificate ? `${c} — Rhythm Arora certificate` : `${c} organization logo`}
+                    loading="lazy"
+                    className={`max-h-full w-full object-contain ${credentialImages[c].certificate ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
+                  />
+                </div>
+                <span className="font-body text-xs md:text-sm font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">
                   {c}
                 </span>
               </li>
