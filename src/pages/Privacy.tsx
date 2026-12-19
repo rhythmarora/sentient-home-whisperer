@@ -139,6 +139,9 @@ export function Privacy() {
             <p>For any question or request about your information, contact Qubix:</p>
             <ul className="space-y-2">
               <li>
+                Email: <a href="mailto:mail@qubix.in" className={linkClass}>mail@qubix.in</a>
+              </li>
+              <li>
                 Phone:{" "}
                 <a href={SUPPORT_PHONE_HREF} className={linkClass}>
                   {SUPPORT_PHONE_DISPLAY}
