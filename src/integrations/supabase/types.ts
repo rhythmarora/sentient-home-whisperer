@@ -29,6 +29,7 @@ export type Database = {
           time_slot: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           created_at?: string
@@ -74,6 +75,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
           created_at?: string
