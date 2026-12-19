@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 import { Layers, Eye, Lightbulb, Palette, ArrowRight, Check, FileText, Ruler, Users, PenTool } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const partnershipPoints = [
   {
@@ -56,18 +58,31 @@ const projectStages = [
 export default function Architects() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", firm: "", projectStage: "", message: "", wantSpecs: false });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushLeadToZoho({
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      projectType: form.projectStage,
-      aiJourneyData: { firm: form.firm, wantSpecs: String(form.wantSpecs), segment: "Architects & Designers" },
-      source: "Architects Page CTA",
-    });
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: "Architects Page CTA",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        propertyType: form.projectStage,
+        message: form.message,
+        details: { firm: form.firm, wantSpecs: String(form.wantSpecs), segment: "Architects & Designers" },
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Architects enquiry failed:", err);
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -377,9 +392,11 @@ export default function Architects() {
                 <input type="checkbox" checked={form.wantSpecs} onChange={(e) => setForm({ ...form, wantSpecs: e.target.checked })} className="w-4 h-4 rounded border-graphite bg-void text-primary focus:ring-primary/50" />
                 <span className="font-body text-sm text-silver">I'd like to receive sample specifications (RCPs, BOQ format, product finish options)</span>
               </label>
-              <button type="submit" className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors">
-                Start a Conversation
+              {failed && <LeadErrorNotice />}
+              <button type="submit" disabled={submitting} className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors disabled:opacity-50">
+                {submitting ? "Sending…" : "Start a Conversation"}
               </button>
+              <FormPrivacyNote />
             </motion.form>
           )}
         </div>

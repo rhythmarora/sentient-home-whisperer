@@ -10,6 +10,10 @@ import rhythmThx from "@/assets/credentials/rhythm-thx-video-calibration.png";
 import rhythmMeyer from "@/assets/credentials/rhythm-meyer-constellation.png";
 import { CredentialsGallery, type Credential } from "@/components/about/CredentialsGallery";
 import { useToast } from "@/hooks/use-toast";
+import { submitLead } from "@/lib/leads";
+import { trackContact } from "@/lib/tracking";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const rhythmCredentials: Credential[] = [
   {
@@ -586,6 +590,8 @@ function VisitSection() {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [failed, setFailed] = useState(false);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -598,15 +604,34 @@ function VisitSection() {
       return;
     }
 
+    const msg = encodeURIComponent(
+      `Hi, I'd like to request a private visit to the Qubix Experience Center.\n\nName: ${trimmedName}\nWhatsApp: ${trimmedPhone}`
+    );
+    const url = `https://wa.me/918050200008?text=${msg}`;
+
     setSubmitting(true);
+    setFailed(false);
+    // Reserve the tab during the click, so the browser does not block it once the save has finished.
+    const tab = window.open("", "_blank");
     try {
-      const msg = encodeURIComponent(
-        `Hi, I'd like to request a private visit to the Qubix Experience Center.\n\nName: ${trimmedName}\nWhatsApp: ${trimmedPhone}`
-      );
-      window.open(`https://wa.me/918050200008?text=${msg}`, "_blank");
-      toast({ title: "Request sent!", description: "We'll confirm your appointment within one business day." });
+      await submitLead({
+        sourceForm: "Experience Center WhatsApp",
+        name: trimmedName,
+        phone: trimmedPhone,
+        interest: "Experience Center visit",
+        message: "Requested a private visit to the Experience Center via WhatsApp.",
+      });
+      setWhatsappUrl(url);
+      if (tab) {
+        tab.location.href = url;
+        trackContact("whatsapp");
+      }
       setName("");
       setWhatsapp("");
+    } catch (err) {
+      console.error("Visit request failed:", err);
+      tab?.close();
+      setFailed(true);
     } finally {
       setSubmitting(false);
     }
@@ -682,9 +707,19 @@ function VisitSection() {
               >
                 {submitting ? "Sending…" : "Request a Private Visit"}
               </button>
-              <p className="font-body text-xs text-muted-foreground italic text-center">
-                We will confirm your appointment within one business day.
-              </p>
+              {failed && <LeadErrorNotice className="text-center" />}
+              {whatsappUrl ? (
+                <p className="font-body text-sm text-foreground text-center">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                    Continue in WhatsApp to confirm your visit
+                  </a>
+                </p>
+              ) : (
+                <p className="font-body text-xs text-muted-foreground italic text-center">
+                  We will confirm your appointment within one business day.
+                </p>
+              )}
+              <FormPrivacyNote />
             </form>
           </motion.div>
         </div>

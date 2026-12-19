@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, ArrowRight, Home, Maximize, Heart, Wallet, Target } from "lucide-react";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
 
 type Step = "home-type" | "size" | "lifestyle" | "budget" | "priority" | "complete";
 
@@ -68,18 +68,22 @@ export default function DesignYourHome() {
     setStep(nextStepValue);
 
     if (nextStepValue === "complete") {
-      pushLeadToZoho({
-        source: "AI Journey",
-        projectType: updated.homeType,
+      // The quiz collects no contact details; the answers are saved so they are not lost
+      // if the visitor leaves before the contact form.
+      submitLead({
+        sourceForm: "AI Journey",
+        propertyType: updated.homeType,
         budgetRange: updated.budget,
-        aiJourneyData: {
+        interest: updated.priority,
+        message: `Home: ${updated.homeType} · Size: ${updated.size} sq ft · Lifestyle: ${updated.lifestyle} · Budget: ${updated.budget} · Priority: ${updated.priority}`,
+        details: {
           homeType: updated.homeType,
           size: updated.size,
           lifestyle: updated.lifestyle,
           budget: updated.budget,
           priority: updated.priority,
         },
-      });
+      }).catch((err) => console.error("Design Your Home save failed:", err));
       window.$zoho?.salesiq?.tracking?.custom?.("trigger", "ai-journey-complete");
     }
   };

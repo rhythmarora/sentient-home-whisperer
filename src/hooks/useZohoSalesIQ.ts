@@ -67,7 +67,7 @@ export function useZohoSalesIQ() {
   }, []);
 }
 
-/** Pass lead data to Zoho SalesIQ, save to leads table, and notify Zoho Cliq */
+/** Pass lead data to the Zoho SalesIQ visitor profile. Saving and notifying live in src/lib/leads.ts. */
 export function pushLeadToZoho(data: {
   name?: string;
   email?: string;
@@ -103,22 +103,4 @@ export function pushLeadToZoho(data: {
   } catch (e) {
     console.warn("Zoho SalesIQ push failed (non-blocking):", e);
   }
-
-  // Fire-and-forget: persist to leads table + notify Zoho Cliq (Resi Sales)
-  // Imported lazily to avoid circular imports
-  import("@/integrations/supabase/client").then(({ supabase }) => {
-    supabase.functions
-      .invoke("notify-lead", {
-        body: {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          project_type: data.projectType,
-          budget_range: data.budgetRange,
-          source: data.source ?? "Website",
-          metadata: data.aiJourneyData ?? {},
-        },
-      })
-      .catch((err) => console.error("notify-lead failed:", err));
-  });
 }

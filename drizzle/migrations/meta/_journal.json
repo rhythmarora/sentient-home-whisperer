@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797689508732,
+      "tag": "0000_leads_tracking_columns",
+      "breakpoints": true
+    }
+  ]
+}

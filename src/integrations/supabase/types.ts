@@ -65,44 +65,77 @@ export type Database = {
           budget_range: string | null
           created_at: string
           email: string | null
+          fbclid: string | null
+          gclid: string | null
           id: string
+          interest: string | null
           message: string | null
           metadata: Json | null
           name: string | null
+          page_path: string | null
           phone: string | null
           project_type: string | null
+          property_type: string | null
           source: string
+          source_form: string | null
           status: string
           updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
         }
         ComputedFields: never
         Insert: {
           budget_range?: string | null
           created_at?: string
           email?: string | null
+          fbclid?: string | null
+          gclid?: string | null
           id?: string
+          interest?: string | null
           message?: string | null
           metadata?: Json | null
           name?: string | null
+          page_path?: string | null
           phone?: string | null
           project_type?: string | null
+          property_type?: string | null
           source: string
+          source_form?: string | null
           status?: string
           updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Update: {
           budget_range?: string | null
           created_at?: string
           email?: string | null
+          fbclid?: string | null
+          gclid?: string | null
           id?: string
+          interest?: string | null
           message?: string | null
           metadata?: Json | null
           name?: string | null
+          page_path?: string | null
           phone?: string | null
           project_type?: string | null
+          property_type?: string | null
           source?: string
+          source_form?: string | null
           status?: string
           updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Relationships: []
       }

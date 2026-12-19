@@ -4,10 +4,14 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Check, Phone } from "lucide-react";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [searchParams] = useSearchParams();
 
   const buildDesignSummary = () => {
@@ -45,17 +49,29 @@ export default function Contact() {
     message: buildDesignSummary(),
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushLeadToZoho({
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      projectType: form.projectType,
-      source: "Contact Form",
-    });
-    setSubmitted(true);
-    setForm({ name: "", email: "", phone: "", projectType: "", message: "" });
+    if (submitting) return;
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: "Contact Form",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        propertyType: form.projectType,
+        message: form.message,
+        interest: searchParams.get("interest") ?? undefined,
+      });
+      setSubmitted(true);
+      setForm({ name: "", email: "", phone: "", projectType: "", message: "" });
+    } catch (err) {
+      console.error("Contact form failed:", err);
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -192,12 +208,15 @@ export default function Contact() {
                     placeholder="What spaces are you designing? A private cinema, a Constellation room, whole-home audio? Tell us what matters most."
                   />
                 </div>
+                {failed && <LeadErrorNotice />}
                 <button
                   type="submit"
-                  className="w-full px-8 py-4 font-body font-medium text-sm tracking-wider bg-gold-gradient text-primary-foreground rounded-sm hover:opacity-90 transition-opacity"
+                  disabled={submitting}
+                  className="w-full px-8 py-4 font-body font-medium text-sm tracking-wider bg-gold-gradient text-primary-foreground rounded-sm hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
-                  Start the Conversation
+                  {submitting ? "Sending…" : "Start the Conversation"}
                 </button>
+                <FormPrivacyNote />
               </form>
               )}
             </motion.div>

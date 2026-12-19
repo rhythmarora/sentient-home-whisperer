@@ -1,7 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, MessageCircle, Phone, Mail, Video, Send } from "lucide-react";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
 
 type Step = { id: string; botMessage: string; options?: string[]; input?: string; special?: string };
 
@@ -31,6 +33,8 @@ export default function AIConsultant() {
   const [responded, setResponded] = useState(false);
   const [skipped, setSkipped] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const leadSent = useRef(false);
+  const [leadState, setLeadState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
   const currentStep = conversationFlow[stepIndex];
 
@@ -89,22 +93,29 @@ export default function AIConsultant() {
     advanceStep("Save & send me the details");
   };
 
-  const handleThankYou = () => {
-    pushLeadToZoho({
+  // Save the lead once when the conversation reaches the end.
+  const reachedEnd = currentStep?.id === "thankyou" && !skipped && !!userData.email;
+  useEffect(() => {
+    if (!reachedEnd || leadSent.current) return;
+    leadSent.current = true;
+    setLeadState("saving");
+    submitLead({
+      sourceForm: "AI Consultant",
       name: userData.name,
       email: userData.email,
       phone: userData.phone,
       budgetRange: userData.responds === "yes" ? "₹50L+" : "₹15L+",
-      projectType: userData.property,
-      aiJourneyData: userData,
-      source: "AI Consultant",
-    });
-  };
-
-  // Auto-trigger thank you data push
-  if (currentStep?.id === "thankyou" && !skipped && userData.email) {
-    handleThankYou();
-  }
+      propertyType: userData.property,
+      interest: userData.lifestyle,
+      details: userData,
+    })
+      .then(() => setLeadState("saved"))
+      .catch((err) => {
+        console.error("Consultant lead failed:", err);
+        setLeadState("failed");
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reachedEnd]);
 
   return (
     <div>
@@ -247,11 +258,20 @@ export default function AIConsultant() {
                     <button onClick={() => { setResponded(true); advanceStep("I appreciate that"); }} className="mt-4 px-4 py-2 font-body text-xs bg-relax/20 text-relax rounded-full border border-relax/30">
                       Continue →
                     </button>
+                    <p className="mt-3 font-body text-xs text-muted-foreground">
+                      By continuing, you agree to our{" "}
+                      <Link to="/privacy" className="underline hover:text-foreground transition-colors">Privacy Policy</Link>.
+                    </p>
                   </motion.div>
                 )}
 
                 {/* Thank you */}
-                {currentStep.special === "thankyou" && (
+                {currentStep.special === "thankyou" && leadState === "failed" && (
+                  <div className="p-6 rounded-lg bg-carbon border border-graphite text-center">
+                    <LeadErrorNotice />
+                  </div>
+                )}
+                {currentStep.special === "thankyou" && (skipped || !userData.email || leadState === "saved") && (
                   <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-6 rounded-lg bg-carbon border border-graphite text-center">
                     <div className="w-12 h-12 rounded-full bg-relax/20 flex items-center justify-center mx-auto mb-4">
                       <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 0.5 }}>

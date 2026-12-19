@@ -1,0 +1,17 @@
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
+
+export function LeadErrorNotice({ className = "" }: { className?: string }) {
+  return (
+    <p role="alert" className={`font-body text-sm text-destructive ${className}`}>
+      We couldn't send your request. Please call{" "}
+      <a href={SUPPORT_PHONE_HREF} className="underline text-foreground">
+        {SUPPORT_PHONE_DISPLAY}
+      </a>{" "}
+      or{" "}
+      <a href={SUPPORT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="underline text-foreground">
+        message us on WhatsApp
+      </a>
+      .
+    </p>
+  );
+}

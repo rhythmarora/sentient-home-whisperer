@@ -6,7 +6,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 import { zones } from "@/data/experienceZones";
 
 const TIME_SLOTS = [
@@ -35,6 +37,7 @@ export default function BookingForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
 
   const toggleInterest = (i: string) => {
     setForm((prev) => ({
@@ -60,8 +63,24 @@ export default function BookingForm() {
     }
     setLoading(true);
     setError("");
+    setFailed(false);
 
     try {
+      // The lead is saved first; the success state only follows a successful save.
+      await submitLead({
+        sourceForm: "Experience Center Booking",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        propertyType: form.propertyType,
+        interest: form.interests.join(", "),
+        message: `Requested session: ${format(selectedDate, "PPP")} at ${selectedSlot}`,
+        details: {
+          bookingDate: format(selectedDate, "yyyy-MM-dd"),
+          timeSlot: selectedSlot,
+        },
+      });
+
       const { error: dbError } = await supabase.from("bookings").insert({
         name: form.name,
         email: form.email,
@@ -72,25 +91,13 @@ export default function BookingForm() {
         time_slot: selectedSlot,
       });
 
-      if (dbError) throw dbError;
-
-      pushLeadToZoho({
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        projectType: form.propertyType,
-        aiJourneyData: {
-          propertyType: form.propertyType,
-          interests: form.interests.join(", "),
-          bookingDate: format(selectedDate, "PPP"),
-          timeSlot: selectedSlot,
-        },
-        source: "Experience Center Booking",
-      });
+      // The team already has the request as a lead, so a calendar-entry failure does not block the visitor.
+      if (dbError) console.error("Booking entry failed (lead saved):", dbError);
 
       setSubmitted(true);
     } catch (err: any) {
-      setError("Something went wrong. Please try again.");
+      console.error("Booking request failed:", err);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -250,6 +257,7 @@ export default function BookingForm() {
       {error && (
         <p className="font-body text-sm text-destructive">{error}</p>
       )}
+      {failed && <LeadErrorNotice />}
 
       <button
         type="submit"
@@ -262,6 +270,7 @@ export default function BookingForm() {
       <p className="font-body text-xs text-muted-foreground/70 text-center">
         Sessions are confirmed within 24 hours. Select experiences — including the Constellation Room — are available by invitation.
       </p>
+      <FormPrivacyNote />
     </motion.form>
   );
 }

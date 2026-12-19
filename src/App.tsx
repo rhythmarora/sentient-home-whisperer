@@ -26,6 +26,8 @@ import HomeTheatre from "./pages/HomeTheatre";
 
 import ScrollToTop from "./components/ScrollToTop";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import { ContactClickTracker } from "./components/ContactClickTracker";
+import { Privacy } from "./pages/Privacy";
 
 import NotFound from "./pages/NotFound";
 
@@ -40,6 +42,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <GoogleAnalytics />
+          <ContactClickTracker />
 
           <Routes>
             <Route path="/" element={<Index />} />
@@ -63,6 +66,7 @@ const App = () => (
             <Route path="/investment" element={<Investment />} />
             <Route path="/smart-home" element={<SmartHome />} />
             <Route path="/home-theatre" element={<HomeTheatre />} />
+            <Route path="/privacy" element={<Privacy />} />
             
             <Route path="*" element={<NotFound />} />
           </Routes>

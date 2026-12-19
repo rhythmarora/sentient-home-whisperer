@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const timeslots = [
   "Today · Evening",
@@ -14,22 +16,32 @@ const timeslots = [
 export default function ConsultationCTA() {
   const [form, setForm] = useState({ name: "", phone: "", message: "", slot: timeslots[1], sendMessageFirst: true });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushLeadToZoho({
-      name: form.name,
-      email: "",
-      phone: form.phone,
-      projectType: "",
-      aiJourneyData: {
+    if (submitting) return;
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: "Callback Request",
+        name: form.name,
+        phone: form.phone,
         message: form.message,
-        preferredSlot: form.slot,
-        sendMessageBeforeCalling: String(form.sendMessageFirst),
-      },
-      source: "Callback Request",
-    });
-    setSubmitted(true);
+        details: {
+          preferredSlot: form.slot,
+          sendMessageBeforeCalling: String(form.sendMessageFirst),
+        },
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Callback request failed:", err);
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -123,12 +135,15 @@ export default function ConsultationCTA() {
         </span>
       </label>
 
+      {failed && <LeadErrorNotice />}
       <button
         type="submit"
-        className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors"
+        disabled={submitting}
+        className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors disabled:opacity-50"
       >
-        Request Callback
+        {submitting ? "Sending…" : "Request Callback"}
       </button>
+      <FormPrivacyNote />
     </motion.form>
   );
 }

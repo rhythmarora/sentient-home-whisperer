@@ -66,7 +66,10 @@ export default function Footer() {
             © {new Date().getFullYear()} Qubix. Luxury Technology Design.
           </p>
           <p className="font-body text-xs text-ash">
-            Based in India · Designing for the world
+            Based in India · Designing for the world ·{" "}
+            <Link to="/privacy" className="hover:text-foreground transition-colors">
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>

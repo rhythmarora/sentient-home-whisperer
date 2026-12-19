@@ -5,7 +5,9 @@ import { brandPages } from "@/data/brandPages";
 import { brandLogos } from "@/data/brandLogos";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 import { ExternalLink, MapPin, Calendar, Users, Globe, ArrowLeft, ChevronRight, Instagram, BookOpen, ArrowRight } from "lucide-react";
 import meyerSoundHero from "@/assets/brands/meyer-sound-hero.jpg";
 import meyerPearson1 from "@/assets/brands/meyer-pearson-1.jpg";
@@ -577,29 +579,43 @@ function BrandInstagramFeed({ brand }: { brand: typeof brandPages[string] }) {
 function BrandContactForm({ brand }: { brand: typeof brandPages[string] }) {
   const { toast } = useToast();
   const [formData, setFormData] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushLeadToZoho({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      projectType: formData.propertyType,
-      source: `Brand Page — ${brand.name}`,
-      aiJourneyData: {
-        "Brand Interest": brand.name,
-        "Product Interest": formData.interest || "",
-      },
-    });
-    toast({
-      title: "Thank you for your interest",
-      description: `A Qubix ${brand.name} specialist will reach out within 24 hours.`,
-    });
-    setFormData({});
+    if (submitting) return;
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: `Brand Page — ${brand.name}`,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        propertyType: formData.propertyType,
+        message: formData.message,
+        interest: formData.interest ? `${brand.name} — ${formData.interest}` : brand.name,
+        details: {
+          "Brand Interest": brand.name,
+          "Product Interest": formData.interest || "",
+        },
+      });
+      toast({
+        title: "Thank you for your interest",
+        description: `A Qubix ${brand.name} specialist will reach out within 24 hours.`,
+      });
+      setFormData({});
+    } catch (err) {
+      console.error("Brand enquiry failed:", err);
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -675,12 +691,15 @@ function BrandContactForm({ brand }: { brand: typeof brandPages[string] }) {
                   )}
                 </div>
               ))}
+              {failed && <LeadErrorNotice />}
               <button
                 type="submit"
-                className="w-full px-8 py-4 font-body font-medium text-sm tracking-wider bg-gold-gradient text-primary-foreground rounded-sm hover:opacity-90 transition-opacity"
+                disabled={submitting}
+                className="w-full px-8 py-4 font-body font-medium text-sm tracking-wider bg-gold-gradient text-primary-foreground rounded-sm hover:opacity-90 transition-opacity disabled:opacity-50"
               >
-                Enquire About {brand.name}
+                {submitting ? "Sending…" : `Enquire About ${brand.name}`}
               </button>
+              <FormPrivacyNote />
             </form>
           </motion.div>
         </div>

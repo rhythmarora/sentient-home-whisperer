@@ -16,7 +16,9 @@ const heroSlides = [
 ];
 import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
-import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { submitLead } from "@/lib/leads";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const scaleCapabilities = [
   {
@@ -68,6 +70,8 @@ const projectTypes = [
 export default function Builders() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", projectType: "", units: "", message: "", wantDocs: false });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
 
   useEffect(() => {
@@ -77,17 +81,28 @@ export default function Builders() {
     return () => clearInterval(timer);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushLeadToZoho({
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      projectType: form.projectType,
-      aiJourneyData: { company: form.company, units: form.units, segment: "Builders & Developers" },
-      source: "Builders Page CTA",
-    });
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: "Builders Page CTA",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        propertyType: form.projectType,
+        message: form.message,
+        details: { company: form.company, units: form.units, wantDocs: String(form.wantDocs), segment: "Builders & Developers" },
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Builders enquiry failed:", err);
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -541,9 +556,11 @@ export default function Builders() {
                 <input type="checkbox" checked={form.wantDocs} onChange={(e) => setForm({ ...form, wantDocs: e.target.checked })} className="w-4 h-4 rounded border-graphite bg-void text-primary focus:ring-primary/50" />
                 <span className="font-body text-sm text-silver">I'd like to receive sample documentation (BOQ, handover checklist, AMC structure)</span>
               </label>
-              <button type="submit" className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors">
-                Submit Partnership Enquiry
+              {failed && <LeadErrorNotice />}
+              <button type="submit" disabled={submitting} className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors disabled:opacity-50">
+                {submitting ? "Sending…" : "Submit Partnership Enquiry"}
               </button>
+              <FormPrivacyNote />
             </motion.form>
           )}
         </div>
