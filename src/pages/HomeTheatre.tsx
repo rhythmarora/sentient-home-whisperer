@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ChevronDown,
   ExternalLink,
@@ -51,9 +51,6 @@ const pillars = [
 const credentials = [
   "THX Certified Professional",
   "CEDIA Certified",
-  "CEDIA RP22 Designer",
-  "CEDIA RP32 Designer",
-  "CEDIA CPD Educator",
   "PVA Certified",
   "Meyer Sound Constellation Certified",
   "Trinnov Certified",
@@ -62,13 +59,53 @@ const credentials = [
 const credentialImages: Record<string, { src: string; certificate?: boolean }> = {
   "THX Certified Professional": { src: thxCertificate, certificate: true },
   "CEDIA Certified": { src: cediaLogo.url },
-  "CEDIA RP22 Designer": { src: cediaLogo.url },
-  "CEDIA RP32 Designer": { src: cediaLogo.url },
-  "CEDIA CPD Educator": { src: cediaLogo.url },
   "PVA Certified": { src: pvaLogo.url },
   "Meyer Sound Constellation Certified": { src: meyerCertificate, certificate: true },
   "Trinnov Certified": { src: brandLogos.Trinnov },
 };
+
+function CredentialTicker() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+
+  const renderItems = () => credentials.map((c) => (
+    <li key={c} className="flex w-60 shrink-0 flex-col items-center justify-center gap-4 border border-border bg-background/60 rounded-sm px-5 py-5">
+      <div className="flex h-24 w-full items-center justify-center">
+        <img
+          src={credentialImages[c].src}
+          alt={credentialImages[c].certificate ? `${c} — Rhythm Arora certificate` : `${c} organization logo`}
+          loading="lazy"
+          className={`max-h-full w-full object-contain ${credentialImages[c].certificate ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
+        />
+      </div>
+      <span className="font-body text-xs font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">{c}</span>
+      {c === "CEDIA Certified" && (
+        <span className="font-body text-xs text-muted-foreground leading-relaxed">
+          RP22 Designer · RP32 Designer<br />CPD Educator
+        </span>
+      )}
+    </li>
+  ));
+
+  return (
+    <>
+      <div ref={ref} className={`overflow-hidden ${reducedMotion ? "overflow-x-auto" : ""}`} onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}>
+        <div className={`flex w-max ${reducedMotion ? "" : "cinema-credential-ticker"}`} style={{ animationPlayState: inView && !paused && !interacting ? "running" : "paused" }}>
+          <ul aria-label="Cinema credentials" className="flex gap-4 pr-4">{renderItems()}</ul>
+          {!reducedMotion && <ul aria-hidden="true" className="flex gap-4 pr-4">{renderItems()}</ul>}
+        </div>
+      </div>
+      {!reducedMotion && (
+        <button type="button" onClick={() => setPaused(!paused)} className="mt-5 font-body text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          {paused ? "Resume credentials ticker" : "Pause credentials ticker"}
+        </button>
+      )}
+    </>
+  );
+}
 
 const stages = [
   {
@@ -428,26 +465,7 @@ export default function HomeTheatre() {
           <p className="font-body text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-14">
             Most home cinema vendors hold one or two of these. Our team holds all of them.
           </p>
-          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-center">
-            {credentials.map((c) => (
-              <li
-                key={c}
-                className="flex flex-col items-center justify-center gap-5 border border-border bg-background/60 rounded-sm px-4 md:px-5 py-6"
-              >
-                <div className="flex h-28 md:h-32 w-full items-center justify-center">
-                  <img
-                    src={credentialImages[c].src}
-                    alt={credentialImages[c].certificate ? `${c} — Rhythm Arora certificate` : `${c} organization logo`}
-                    loading="lazy"
-                    className={`max-h-full w-full object-contain ${credentialImages[c].certificate ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
-                  />
-                </div>
-                <span className="font-body text-xs md:text-sm font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">
-                  {c}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <CredentialTicker />
         </div>
       </section>
 

@@ -5,3 +5,4 @@
 - [x] Verify mobile and desktop presentation.
 - [x] Remove empty team-photo boxes on the cinema page.
 - [ ] Add real photos to Selected cinemas — awaiting user uploads and confirmation of which project each photo shows.
+- [ ] Replace grouped CEDIA artwork with RP22, RP32 and CPD badges — awaiting official files or badge links.
