@@ -16,6 +16,10 @@ import {
   Music,
   Mic2,
   Heart,
+  Check,
+  ArrowRight,
+  Phone,
+  MapPin,
 } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
@@ -34,6 +38,10 @@ import cediaCertified from "@/assets/credentials/cedia-certified.png.asset.json"
 import cediaRp22 from "@/assets/credentials/cedia-rp22.webp.asset.json";
 import cediaCpd from "@/assets/credentials/cedia-cpd.webp.asset.json";
 import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
+import { submitLead, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
+import { OFFICE_STREET, OFFICE_PIN, OFFICE_MAPS_URL } from "@/lib/business";
+import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const pillars = [
   {
@@ -41,12 +49,12 @@ const pillars = [
     body: "Our cinema designers are THX-trained — sightlines, acoustics and calibration are engineered, not estimated.",
   },
   {
-    title: "Reference brands only",
-    body: "PMC, Meyer Sound, Trinnov, JBL Synthesis, Christie, Lumagen, Control4 — the same tools used in mastering studios and commercial cinemas.",
+    title: "One team, end to end",
+    body: "Room design, acoustics, interiors, equipment integration and calibration — coordinated as one project, not separate purchases.",
   },
   {
     title: "Built and calibrated in-house",
-    body: "From acoustic shell to first frame, every cinema is delivered and measured by the Qubix team. No outsourcing.",
+    body: "Your room is measured and tuned by our team, with handover and ongoing support after the first film.",
   },
 ];
 
@@ -84,7 +92,7 @@ function CredentialTicker() {
           src={credentialImages[c].src}
           alt={credentialImages[c].certificate ? `${c} — Rhythm Arora certificate` : `${c} organization logo`}
           loading="lazy"
-          className={`max-h-full w-full object-contain ${credentialImages[c].certificate || credentialImages[c].originalColors ? "" : c === "PVA Certified" ? "max-w-40 bg-white" : "max-w-40 brightness-0 invert"}`}
+          className={`max-h-full w-full object-contain ${credentialImages[c].certificate || credentialImages[c].originalColors ? "" : c === "PVA Certified" ? "max-w-40 bg-foreground" : "max-w-40 brightness-0 invert"}`}
         />
       </div>
       <span className="font-body text-xs font-medium tracking-[0.08em] uppercase text-foreground leading-relaxed">{c}</span>
@@ -135,7 +143,7 @@ const stages = [
     title: "Speaker & screen layout",
     short: "Reference-grade hardware, placed by the millimetre.",
     detail:
-      "Speaker positions are derived from the room model, not the wall. Dolby Atmos 7.4.4 and beyond, with PMC, Meyer, JBL Synthesis or Steinway Lyngdorf. Screens from Stewart, Screen Research or Da-Lite; projection from Christie, Barco or SIM2.",
+      "Speaker positions are derived from the room model, not the wall. Immersive sound with PMC, Meyer Sound or Wharfedale, supported by REL bass and Trinnov calibration. Projection from Christie or SIM2, or a Sony BRAVIA display, selected to suit the room.",
   },
   {
     n: "05",
@@ -213,22 +221,22 @@ const highlights = [
   {
     icon: Tv,
     title: "Wall-sized projection screen",
-    body: "Stewart, Screen Research and Da-Lite — anamorphic-ready, micro-perforated for behind-screen LCR, scaled to your room geometry.",
+    body: "Screen size, viewing angles and speaker integration designed together, so the picture feels immersive from every seat.",
   },
   {
     icon: Projector,
-    title: "4K / 8K HDR projection",
-    body: "Christie, Barco and SIM2 reference projection. Dolby Vision-grade contrast, laser light engines, Lumagen video processing.",
+    title: "Projection & picture calibration",
+    body: "Christie and SIM2 projection, Sony BRAVIA displays and Lumagen processing — selected for your room and calibrated for natural colour and contrast.",
   },
   {
     icon: Volume2,
     title: "Soundproofed acoustic shell",
-    body: "A room within a room. Decoupled walls, floating floor, double-leaf isolation — your cinema doesn't leak into the bedroom above.",
+    body: "Acoustic treatment and sound isolation designed around your home, controlling reflections and reducing disturbance to neighbouring rooms.",
   },
   {
     icon: Speaker,
     title: "Dolby Atmos immersive sound",
-    body: "7.4.4 to 15.4.11 layouts with PMC, Meyer Sound, JBL Synthesis or Steinway Lyngdorf — calibrated by Trinnov to reference.",
+    body: "Immersive sound with PMC, Meyer Sound or Wharfedale, REL bass and Trinnov calibration — specified around your seating and listening experience.",
   },
 ];
 
@@ -265,15 +273,6 @@ const useCases = [
   },
 ];
 
-const recognition = [
-  "Featured in Hidden Wires",
-  "Barco Experience³ Keynote 2026",
-  "Smart Home Expo Mumbai 2026",
-  "NEAT APAC Channel Summit",
-  "CEDIA Industry Panels",
-  "APAC Top 40 Under 40 (2019)",
-];
-
 const techSpec = [
   "Custom-built dedicated cinema room — second residence",
   "Tiered seating: 6 motorised recliners on a dipped floor",
@@ -287,7 +286,7 @@ const techSpec = [
 const faqs = [
   {
     q: "How much does a private home cinema cost in Bangalore?",
-    a: "A dedicated, acoustically treated cinema with reference speakers, projection and calibration typically starts around ₹35–50 lakh and scales up based on room size, brand selection and finishes. We share an indicative band during the feasibility note — before any design fee.",
+    a: "Investment depends on your room, seating, acoustic work, picture and sound system, and interior finishes. We discuss the scope and an appropriate investment range after understanding your home — rather than offering a one-size-fits-all equipment package.",
   },
   {
     q: "How long does it take to design and build?",
@@ -299,7 +298,7 @@ const faqs = [
   },
   {
     q: "Which brands do you work with?",
-    a: "Reference only — PMC, Meyer Sound, Trinnov, JBL Synthesis, Steinway Lyngdorf, Christie, Barco, SIM2, Stewart, Lumagen, Control4 and Powersoft. We don't sell what we wouldn't put in our own rooms.",
+    a: "PMC, Meyer Sound, Trinnov, Wharfedale, Christie, REL, Sony BRAVIA, SIM2, Lumagen and Powersoft. We select the combination that suits your room and brief; not every cinema needs every brand.",
   },
   {
     q: "Do you handle the civil and interior work?",
@@ -322,6 +321,69 @@ const faqs = [
     a: "Always. We share our acoustic and electrical drawings directly with your architect, civil contractor, HVAC consultant, and lighting designer. A cinema is a building project as much as a technology project — we behave accordingly.",
   },
 ];
+
+export function CinemaEnquiryForm() {
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    const values = new FormData(event.currentTarget);
+    setSubmitting(true);
+    setFailed(false);
+    try {
+      await submitLead({
+        sourceForm: "Cinema Landing Form",
+        name: String(values.get("name") ?? ""),
+        phone: String(values.get("phone") ?? ""),
+        message: String(values.get("message") ?? ""),
+        interest: "cinema",
+      });
+      setSubmitted(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) return (
+    <div role="status" className="rounded-sm border border-border bg-background p-7 md:p-8">
+      <Check className="h-8 w-8 text-primary mb-5" />
+      <h2 className="font-display text-3xl mb-4">Thank you. Your cinema starts here.</h2>
+      <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">Your enquiry has been saved. Our team will contact you to discuss your home and what you have in mind.</p>
+      <p className="font-body text-sm text-foreground">Need to speak sooner?</p>
+      <a href={SUPPORT_PHONE_HREF} className="inline-flex items-center gap-2 mt-3 font-body text-sm text-primary underline underline-offset-4"><Phone className="h-4 w-4" />{SUPPORT_PHONE_DISPLAY}</a>
+    </div>
+  );
+
+  return (
+    <form onSubmit={handleSubmit} aria-label="Cinema enquiry" className="rounded-sm border border-border bg-background p-7 md:p-8">
+      <p className="font-body text-xs tracking-[0.2em] uppercase text-primary mb-3">Start with a conversation</p>
+      <h2 className="font-display text-3xl mb-3">Let’s plan your cinema.</h2>
+      <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">Tell us a little about your home. We’ll help you explore the right room, system and next steps.</p>
+      <div className="space-y-4">
+        <div>
+          <label htmlFor="cinema-name" className="block font-body text-sm mb-2">Your name</label>
+          <input id="cinema-name" name="name" required autoComplete="name" maxLength={100} className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+        <div>
+          <label htmlFor="cinema-phone" className="block font-body text-sm mb-2">Phone number</label>
+          <input id="cinema-phone" name="phone" type="tel" required autoComplete="tel" maxLength={30} className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+        <div>
+          <label htmlFor="cinema-message" className="block font-body text-sm mb-2">Tell us about your room <span className="text-muted-foreground">(optional)</span></label>
+          <textarea id="cinema-message" name="message" rows={2} maxLength={2000} placeholder="A dedicated cinema, a family media room, or an upgrade…" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-y" />
+        </div>
+      </div>
+      {failed && <LeadErrorNotice className="mt-4" />}
+      <button type="submit" disabled={submitting} className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 font-body text-sm font-medium hover:bg-foreground/90 disabled:opacity-60">{submitting ? "Sending your request…" : "Discuss my cinema project"}<ArrowRight className="h-4 w-4" /></button>
+      <FormPrivacyNote className="mt-4" />
+    </form>
+  );
+}
 
 export default function HomeTheatre() {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -365,86 +427,101 @@ export default function HomeTheatre() {
         jsonLd={jsonLd}
       />
 
-      {/* Hero */}
-      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 md:min-h-[68svh] flex items-center justify-center w-full overflow-hidden">
-        <img
-          src={caseStudyAuditorium}
-          alt="Private home cinema in Bangalore designed and built by Qubix — red velvet acoustic panels, tiered red leather recliners, dipped-floor geometry"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background" />
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="font-body text-xs tracking-[0.4em] uppercase text-primary mb-6"
-          >
-            Private Cinema · Bangalore
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.05] max-w-5xl"
-          >
-            Every seat is the <span className="italic text-gold-gradient">best seat.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="font-body text-base md:text-lg text-platinum/90 mt-6 max-w-2xl"
-          >
-            THX-trained private cinemas — designed, built and calibrated in Bangalore.
-          </motion.p>
-          <p className="font-body text-[10px] md:text-xs tracking-[0.3em] uppercase text-platinum/90 mt-4 max-w-3xl">
-            CEDIA RP22 · CEDIA RP32 · PVA · Meyer Sound Constellation · Trinnov — Certified, on one team.
+      {/* Offer and enquiry — the first screen for ad visitors */}
+      <section className="relative pt-28 pb-14 md:pt-32 md:pb-16 overflow-hidden">
+        <img src={caseStudyAuditorium} alt="Qubix private home cinema in Bangalore with red velvet acoustic panels and tiered recliners" className="absolute inset-0 w-full h-full object-cover" loading="eager" />
+        <div className="absolute inset-0 bg-background/80" />
+        <div className="relative z-10 max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.2fr_1fr] items-center gap-10 lg:gap-16">
+          <div>
+            <p className="font-body text-xs tracking-[0.25em] uppercase text-primary mb-5">Home theatre design · Bangalore</p>
+            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] mb-6">Your home.<br />Your <span className="italic text-primary">cinema.</span></h1>
+            <p className="font-body text-base md:text-lg text-foreground leading-relaxed max-w-xl mb-6">Private home cinemas, designed, built and calibrated by Qubix. From the acoustic room and interiors to immersive sound, picture, seating and effortless control — one team brings it all together.</p>
+            <ul className="space-y-3 font-body text-sm text-foreground mb-8">
+              {["Dedicated cinemas, media rooms & lounge cinemas", "Acoustics, interiors, installation & calibration", "Experience it first at our Museum Road centre"].map(item => <li key={item} className="flex gap-3 items-start"><Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />{item}</li>)}
+            </ul>
+            <div className="flex flex-wrap gap-5 items-center">
+              <a href="#cinema-enquiry" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 font-body text-sm font-medium hover:bg-foreground/90">Discuss my cinema project<ArrowRight className="h-4 w-4" /></a>
+              <a href="#experience-cinema" className="font-body text-sm text-foreground underline underline-offset-4">Visit The Purple Room</a>
+            </div>
+            <p className="font-body text-xs text-muted-foreground mt-7">THX-trained team · CEDIA RP22 design · Featured in Hidden Wires</p>
+          </div>
+          <div id="cinema-enquiry" className="scroll-mt-28"><CinemaEnquiryForm /></div>
+        </div>
+      </section>
+      <nav aria-label="Cinema page sections" className="border-y border-border bg-card/30 px-6 py-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap justify-center gap-x-7 gap-y-3 font-body text-xs md:text-sm text-muted-foreground">
+          <a href="#cinema-offering" className="hover:text-foreground">What we deliver</a>
+          <a href="#cinema-project" className="hover:text-foreground">A real Bangalore cinema</a>
+          <a href="#experience-cinema" className="hover:text-foreground">Experience it first</a>
+          <a href="#cinema-process" className="hover:text-foreground">How it works</a>
+          <a href="#cinema-questions" className="hover:text-foreground">Your questions</a>
+        </div>
+      </nav>
+
+      {/* Highlights — what's in a Qubix cinema */}
+      <section id="cinema-offering" className="scroll-mt-24 py-16 lg:py-20 px-6 bg-card/30">
+        <div className="max-w-6xl mx-auto">
+          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
+            What's inside
           </p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-5"
-          >
-            <Link
-              to="/contact?interest=cinema"
-              className="inline-flex items-center px-7 py-3.5 text-sm font-body font-medium bg-white text-[#0A0A0A] rounded-full tracking-wide hover:bg-[#F0F0F0] transition-colors"
-            >
-              Design your cinema
-            </Link>
-            <Link
-              to="/experience-center"
-              className="inline-flex items-center text-sm font-body text-silver hover:text-foreground transition-colors border-b border-silver/40 hover:border-foreground pb-0.5"
-            >
-              Audition our reference cinema →
-            </Link>
-          </motion.div>
+          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-4">
+            Everything your cinema needs. <span className="italic text-primary">Designed together.</span>
+          </h2>
+          <p className="font-body text-sm md:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-10">
+            We design the complete experience — not just the equipment. Your room and brief determine the final specification and scope.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 border border-border rounded-sm overflow-hidden">
+            {highlights.map((h, i) => {
+              const Icon = h.icon;
+              return (
+                <motion.div
+                  key={h.title}
+                  initial={false}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
+                  className="bg-background/80 p-8 lg:p-10"
+                >
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="font-display text-xs text-primary/60 tracking-widest">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="h-px flex-1 bg-border" />
+                    <Icon className="w-5 h-5 text-primary" strokeWidth={1.25} />
+                  </div>
+                  <h3 className="font-display text-xl font-medium mb-3">{h.title}</h3>
+                  <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                    {h.body}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Pillars */}
-      <section className="py-24 lg:py-32 px-6">
+      {/* Room types */}
+      <section className="scroll-mt-24 py-16 lg:py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
-            The Qubix difference
+            Three rooms we design
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center max-w-3xl mx-auto mb-16">
-            Reference cinema, engineered — not assembled.
+          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-10">
+            A cinema that fits the way you live.
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {pillars.map((p, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {roomTypes.map((r, i) => (
               <motion.div
-                key={p.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={r.label}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="border-t border-border pt-6"
+                className="p-8 border border-border rounded-sm bg-card/40"
               >
-                <h3 className="font-display text-xl font-medium mb-3">{p.title}</h3>
+                <h3 className="font-display text-2xl font-medium mb-3">{r.label}</h3>
                 <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  {p.body}
+                  {r.body}
                 </p>
               </motion.div>
             ))}
@@ -452,26 +529,78 @@ export default function HomeTheatre() {
         </div>
       </section>
 
-      {/* Credentials wall */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4">
-            On paper
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium mb-4">
-            Credentials, not claims.
+      {/* Case study */}
+      <section id="cinema-project" className="scroll-mt-24 py-16 lg:py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center gap-3 mb-6 flex-wrap">
+            <span className="font-body text-xs tracking-[0.3em] uppercase text-primary">
+              Featured case study
+            </span>
+            <span className="text-platinum/80">·</span>
+            <a
+              href="https://www.hiddenwires.co.uk/case-studies/article/taking-your-work-home"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-body text-xs tracking-[0.2em] uppercase text-silver hover:text-foreground transition-colors border border-border rounded-full px-3 py-1.5"
+            >
+              As featured in Hidden Wires <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+
+          <h2 className="font-display text-3xl md:text-5xl font-medium mb-4 max-w-4xl">
+            Taking your work home — a <span className="italic text-gold-gradient">private cinema</span> for a film industry professional.
           </h2>
-          <p className="font-body text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-14">
-            Most home cinema vendors hold one or two of these. Our team holds all of them.
+          <p className="font-body text-sm text-muted-foreground mb-12 max-w-3xl">
+            Bangalore residence · Custom-built dedicated cinema room
           </p>
-          <CredentialTicker />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <img
+                src={caseStudyAuditorium}
+                alt="Custom red velvet private cinema in a Bangalore residence — tiered seating on dipped floor, concealed LED cove lighting, calibrated Dolby Atmos installation by Qubix"
+                className="w-full h-auto rounded-sm border border-border"
+                loading="lazy"
+              />
+
+            </div>
+            <div className="lg:col-span-5 space-y-8">
+              <blockquote className="border-l-2 border-primary pl-6">
+                <p className="font-display text-xl md:text-2xl italic leading-snug mb-3">
+                  "The brief was simple — give a man who watches films for a living a room better than the studio he works in."
+                </p>
+                <footer className="font-body text-xs tracking-[0.2em] uppercase text-silver">
+                  Rhythm Arora, Qubix
+                </footer>
+              </blockquote>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                A second residence, a movie professional, and a single non-negotiable: every seat had to be the best seat. We built the room around the chair, the chair around the screen, and the screen around the geometry of how cinema is meant to be watched — dipped floor, tiered seating, fully acoustically isolated shell, calibrated end-to-end.
+              </p>
+              <div className="border border-border rounded-sm bg-background/40 p-6">
+                <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4">
+                  Tech spec
+                </p>
+                <ul className="space-y-2.5">
+                  {techSpec.map((t) => (
+                    <li
+                      key={t}
+                      className="font-body text-sm text-platinum flex items-start gap-3 leading-relaxed"
+                    >
+                      <span className="text-primary mt-1.5 shrink-0">—</span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* The Reference Cinema — The Purple Room */}
-      <section className="py-24 lg:py-32 px-6">
+      <section id="experience-cinema" className="scroll-mt-24 py-16 lg:py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-sm border border-border mb-16">
+          <div className="relative aspect-[21/9] w-full overflow-hidden rounded-sm border border-border mb-10">
             <img
               src={purpleRoomHero}
               alt="The Purple Room Cinema at Qubix Museum Road, Bangalore — tiered black leather recliners under deep aubergine velvet acoustic panels with violet LED cove lighting and a reference projection screen"
@@ -501,67 +630,53 @@ export default function HomeTheatre() {
             </p>
           </div>
           <div className="mt-10">
-            <Link
-              to="/experience-center"
-              className="inline-flex items-center px-7 py-3.5 text-sm font-body font-medium bg-white text-[#0A0A0A] rounded-full tracking-wide hover:bg-[#F0F0F0] transition-colors"
-            >
-              Audition The Purple Room →
-            </Link>
+            <a href="#cinema-enquiry" className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-body font-medium bg-foreground text-background rounded-full hover:bg-foreground/90">Arrange a private visit<ArrowRight className="h-4 w-4" /></a>
           </div>
           </div>
         </div>
       </section>
 
-      {/* Highlights — what's in a Qubix cinema */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
+      <div className="max-w-6xl mx-auto px-6 pb-12 text-center">
+        <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 font-body text-sm text-muted-foreground hover:text-foreground"><MapPin className="h-4 w-4 shrink-0" />{OFFICE_STREET}, Bangalore {OFFICE_PIN}</a>
+      </div>
+
+      {/* Pillars */}
+      <section className="scroll-mt-24 py-16 lg:py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
-            What's inside
+            The Qubix difference
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-4">
-            Six elements. <span className="italic text-gold-gradient">One room.</span>
+          <h2 className="font-display text-3xl md:text-5xl font-medium text-center max-w-3xl mx-auto mb-10">
+            Reference cinema, engineered — not assembled.
           </h2>
-          <p className="font-body text-sm md:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-16">
-            Every Qubix cinema — from a media room to a flagship dedicated theatre — is built on the same six fundamentals.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 border border-border rounded-sm overflow-hidden">
-            {highlights.map((h, i) => {
-              const Icon = h.icon;
-              return (
-                <motion.div
-                  key={h.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="bg-background/80 p-8 lg:p-10"
-                >
-                  <div className="flex items-center gap-3 mb-5">
-                    <span className="font-display text-xs text-primary/60 tracking-widest">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="h-px flex-1 bg-border" />
-                    <Icon className="w-5 h-5 text-primary" strokeWidth={1.25} />
-                  </div>
-                  <h3 className="font-display text-xl font-medium mb-3">{h.title}</h3>
-                  <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                    {h.body}
-                  </p>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {pillars.map((p, i) => (
+              <motion.div
+                key={p.title}
+                initial={false}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="border-t border-border pt-6"
+              >
+                <h3 className="font-display text-xl font-medium mb-3">{p.title}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  {p.body}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Process — overview + expand */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
+      <section id="cinema-process" className="scroll-mt-24 py-16 lg:py-20 px-6 bg-card/30">
         <div className="max-w-5xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
             How we design
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-16">
-            Six stages, one obsession.
+          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-10">
+            From your first conversation to your first film.
           </h2>
           <div className="space-y-4">
             {stages.map((s) => {
@@ -607,45 +722,16 @@ export default function HomeTheatre() {
         </div>
       </section>
 
-      {/* Room types */}
-      <section className="py-24 lg:py-32 px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
-            Three rooms we design
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-16">
-            One discipline, three briefs.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {roomTypes.map((r, i) => (
-              <motion.div
-                key={r.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-8 border border-border rounded-sm bg-card/40"
-              >
-                <h3 className="font-display text-2xl font-medium mb-3">{r.label}</h3>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  {r.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Beyond movies — use cases */}
-      <section className="py-24 lg:py-32 px-6">
+      <section className="scroll-mt-24 py-16 lg:py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
             Beyond movies
           </p>
           <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-4 max-w-3xl mx-auto">
-            A cinema is the <span className="italic text-gold-gradient">most used room</span> in the house.
+            More than movie night.
           </h2>
-          <p className="font-body text-sm md:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-16">
+          <p className="font-body text-sm md:text-base text-muted-foreground text-center max-w-2xl mx-auto mb-10">
             Films are the headline. The room itself becomes your concert hall, stadium, gaming arena and sanctuary — every evening.
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 border border-border rounded-sm overflow-hidden">
@@ -654,7 +740,7 @@ export default function HomeTheatre() {
               return (
                 <motion.div
                   key={u.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.05 }}
@@ -674,20 +760,36 @@ export default function HomeTheatre() {
 
 
 
+      {/* Credentials wall */}
+      <section className="scroll-mt-24 py-16 lg:py-20 px-6 bg-card/30">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4">
+            On paper
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl font-medium mb-4">
+            Credentials, not claims.
+          </h2>
+          <p className="font-body text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-14">
+            Our team brings specialist design and calibration training to every cinema.
+          </p>
+          <CredentialTicker />
+        </div>
+      </section>
+
       {/* Team */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
+      <section className="scroll-mt-24 py-16 lg:py-20 px-6 bg-card/30">
         <div className="max-w-6xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
             On the floor
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-16">
+          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-10">
             The people designing your cinema.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {team.map((t, i) => (
               <motion.div
                 key={t.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -703,132 +805,6 @@ export default function HomeTheatre() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Case study */}
-      <section className="py-24 lg:py-32 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center gap-3 mb-6 flex-wrap">
-            <span className="font-body text-xs tracking-[0.3em] uppercase text-primary">
-              Featured case study
-            </span>
-            <span className="text-platinum/80">·</span>
-            <a
-              href="https://www.hiddenwires.co.uk/case-studies/article/taking-your-work-home"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-body text-xs tracking-[0.2em] uppercase text-silver hover:text-foreground transition-colors border border-border rounded-full px-3 py-1.5"
-            >
-              As featured in Hidden Wires <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-
-          <h2 className="font-display text-3xl md:text-5xl font-medium mb-4 max-w-4xl">
-            Taking your work home — a <span className="italic text-gold-gradient">private cinema</span> for a film industry professional.
-          </h2>
-          <p className="font-body text-sm text-muted-foreground mb-12 max-w-3xl">
-            Bangalore residence · Custom-built dedicated cinema room
-          </p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <img
-                src={caseStudyAuditorium}
-                alt="Custom red velvet private cinema in a Bangalore residence — tiered seating on dipped floor, concealed LED cove lighting, calibrated Dolby Atmos installation by Qubix"
-                className="w-full h-auto rounded-sm border border-border"
-                loading="lazy"
-              />
-              <div className="grid grid-cols-3 gap-4">
-                {[0, 1, 2].map((i) => (
-                  <img
-                    key={i}
-                    src={caseStudyAuditorium}
-                    alt={
-                      i === 0
-                        ? "Wide view of the Bangalore private cinema showing the dipped floor and tiered seating geometry"
-                        : i === 1
-                          ? "Ceiling and acoustic panel detail — velvet absorption, concealed LED cove lighting"
-                          : "Reference projection screen and front-stage acoustic treatment detail"
-                    }
-                    className="w-full h-full object-cover rounded-sm border border-border aspect-[4/3]"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="lg:col-span-5 space-y-8">
-              <blockquote className="border-l-2 border-primary pl-6">
-                <p className="font-display text-xl md:text-2xl italic leading-snug mb-3">
-                  "The brief was simple — give a man who watches films for a living a room better than the studio he works in."
-                </p>
-                <footer className="font-body text-xs tracking-[0.2em] uppercase text-silver">
-                  Rhythm Arora, Qubix
-                </footer>
-              </blockquote>
-              <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                A second residence, a movie professional, and a single non-negotiable: every seat had to be the best seat. We built the room around the chair, the chair around the screen, and the screen around the geometry of how cinema is meant to be watched — dipped floor, tiered seating, fully acoustically isolated shell, calibrated end-to-end.
-              </p>
-              <div className="border border-border rounded-sm bg-background/40 p-6">
-                <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4">
-                  Tech spec
-                </p>
-                <ul className="space-y-2.5">
-                  {techSpec.map((t) => (
-                    <li
-                      key={t}
-                      className="font-body text-sm text-platinum flex items-start gap-3 leading-relaxed"
-                    >
-                      <span className="text-primary mt-1.5 shrink-0">—</span>
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Selected cinemas */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
-        <div className="max-w-6xl mx-auto">
-          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
-            From the portfolio
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-center mb-16">
-            Selected cinemas.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { city: "Bangalore", type: "Dedicated cinema", spec: "PMC reference · Trinnov · Christie 4K" },
-              { city: "Bangalore", type: "Media room", spec: "JBL Synthesis · Lumagen · concealed Stewart screen" },
-              { city: "Hyderabad", type: "Lounge cinema", spec: "Steinway Lyngdorf · Barco · Control4" },
-              { city: "Mumbai", type: "Dedicated cinema", spec: "Meyer Sound · Trinnov · SIM2 projection" },
-              { city: "Bangalore", type: "Dedicated cinema", spec: "PMC · Powersoft · Stewart Studiotek" },
-              { city: "Goa", type: "Media room", spec: "JBL Synthesis · Trinnov · Crestron" },
-            ].map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="border border-border rounded-sm bg-background/40 overflow-hidden"
-              >
-                <div className="aspect-[4/3] bg-card/60" aria-hidden />
-                <div className="p-5">
-                  <p className="font-body text-[10px] tracking-[0.25em] uppercase text-primary mb-2">
-                    {p.city} · {p.type}
-                  </p>
-                  <p className="font-body text-sm text-platinum/90 leading-relaxed">{p.spec}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          <p className="font-body text-[10px] md:text-xs tracking-[0.3em] uppercase text-platinum/90 text-center mt-12 max-w-3xl mx-auto leading-loose">
-            Several Qubix cinemas — including residences of public figures — are covered under NDA. Detailed references available on request.
-          </p>
         </div>
       </section>
 
@@ -854,27 +830,8 @@ export default function HomeTheatre() {
         </div>
       </section>
 
-      {/* Recognition */}
-      <section className="py-16 px-6 border-t border-border">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-8">
-            Recognised by
-          </p>
-          <div className="flex flex-wrap justify-center gap-x-10 gap-y-3">
-            {recognition.map((r) => (
-              <span
-                key={r}
-                className="font-body text-[11px] md:text-xs tracking-[0.25em] uppercase text-platinum/80"
-              >
-                {r}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQs */}
-      <section className="py-24 lg:py-32 px-6 bg-card/30">
+      <section id="cinema-questions" className="scroll-mt-24 py-16 lg:py-20 px-6 bg-card/30">
         <div className="max-w-3xl mx-auto">
           <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-4 text-center">
             Frequently asked
@@ -898,40 +855,19 @@ export default function HomeTheatre() {
               </AccordionItem>
             ))}
           </Accordion>
-          {/* SEO: ensure full Q&A is in the static DOM for crawlers, even when accordions are collapsed */}
-          <div className="sr-only" aria-hidden="true">
-            {faqs.map((f, i) => (
-              <div key={`seo-${i}`}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
+
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-32 px-6 text-center">
+      <section className="py-16 lg:py-20 px-6 text-center border-t border-border">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-4xl md:text-6xl font-medium mb-6">
-            Design your <span className="italic text-gold-gradient">cinema.</span>
-          </h2>
-          <p className="font-body text-muted-foreground mb-10 max-w-xl mx-auto">
-            A 90-minute brief with a Qubix cinema designer. No fee, no obligation — feasibility note in your inbox within a week.
-          </p>
-          <Link
-            to="/contact?interest=cinema"
-            className="inline-flex items-center px-8 py-4 text-sm font-body font-medium bg-white text-[#0A0A0A] rounded-full tracking-wide hover:bg-[#F0F0F0] transition-colors"
-          >
-            Start the conversation
-          </Link>
-          <div className="mt-6">
-            <Link
-              to="/experience-center"
-              className="font-body text-xs tracking-[0.25em] uppercase italic text-silver hover:text-foreground transition-colors"
-            >
-              Or audition our Bangalore reference cinema before you decide →
-            </Link>
+          <p className="font-body text-xs tracking-[0.25em] uppercase text-primary mb-4">Your next step</p>
+          <h2 className="font-display text-4xl md:text-5xl font-medium mb-5">Let’s explore what your home could become.</h2>
+          <p className="font-body text-muted-foreground leading-relaxed mb-8">Share your room and your vision. We’ll discuss the right approach and help you arrange an Experience Center visit.</p>
+          <a href="#cinema-enquiry" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-body text-sm font-medium bg-foreground text-background hover:bg-foreground/90">Start your cinema enquiry<ArrowRight className="h-4 w-4" /></a>
+          <div className="mt-6 flex flex-wrap justify-center gap-6 font-body text-sm">
+            <a href={SUPPORT_PHONE_HREF} className="inline-flex items-center gap-2 text-foreground underline underline-offset-4"><Phone className="h-4 w-4" />{SUPPORT_PHONE_DISPLAY}</a>
+            <a href={SUPPORT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">Talk to us on WhatsApp</a>
           </div>
         </div>
       </section>
