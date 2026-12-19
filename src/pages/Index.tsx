@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { OFFICE_CITY, OFFICE_MAPS_URL, OFFICE_PIN, OFFICE_STREET } from "@/lib/business";
 import Layout from "@/components/layout/Layout";
 import SEO from "@/components/SEO";
 import HeroCarousel from "@/components/home/HeroCarousel";
@@ -21,11 +22,24 @@ export default function Index() {
         path="/"
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "Organization",
+          "@type": ["LocalBusiness", "ElectronicsStore"],
+          "@id": "https://qubixhifi.com/#business",
           "name": "Qubix",
           "url": "https://qubixhifi.com",
-          "description": "Luxury home technology design — AV, automation, lighting & acoustics for premium residences.",
-          "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": "https://qubixhifi.com/contact" }
+          "description": "Home theatre, high-end audio and home automation design for luxury residences in Bangalore, with a 12-zone Experience Center on Museum Road.",
+          "telephone": "+918050200008",
+          "email": "mail@qubix.in",
+          "hasMap": OFFICE_MAPS_URL,
+          "areaServed": { "@type": "City", "name": "Bangalore" },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": OFFICE_STREET,
+            "addressLocality": OFFICE_CITY,
+            "addressRegion": "Karnataka",
+            "postalCode": OFFICE_PIN,
+            "addressCountry": "IN"
+          },
+          "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+918050200008", "url": "https://qubixhifi.com/contact" }
         }}
       />
       <HeroCarousel />

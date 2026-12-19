@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import qubixLogo from "@/assets/qubix-logo.png";
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
+import { OFFICE_CITY, OFFICE_MAPS_URL, OFFICE_PIN, OFFICE_STREET } from "@/lib/business";
 
 const footerLinks = {
   Experience: [
@@ -38,6 +40,31 @@ export default function Footer() {
             <p className="font-body text-sm text-silver leading-relaxed max-w-xs">
               We don't install systems. We design how your home feels.
             </p>
+            <address className="not-italic mt-6 space-y-2 font-body text-sm text-silver leading-relaxed">
+              <a
+                href={OFFICE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-foreground transition-colors duration-300"
+              >
+                Qubix Experience Center
+                <br />
+                {OFFICE_STREET}
+                <br />
+                {OFFICE_CITY} {OFFICE_PIN}
+              </a>
+              <a href={SUPPORT_PHONE_HREF} className="block hover:text-foreground transition-colors duration-300">
+                {SUPPORT_PHONE_DISPLAY}
+              </a>
+              <a
+                href={SUPPORT_WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-foreground transition-colors duration-300"
+              >
+                WhatsApp us
+              </a>
+            </address>
           </div>
 
           {Object.entries(footerLinks).map(([title, links]) => (

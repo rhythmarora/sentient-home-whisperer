@@ -14,4 +14,14 @@
   <url><loc>https://qubixhifi.com/philosophy</loc><priority>0.6</priority></url>
   <url><loc>https://qubixhifi.com/contact</loc><priority>0.7</priority></url>
   <url><loc>https://qubixhifi.com/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://qubixhifi.com/about</loc><priority>0.7</priority></url>
+  <url><loc>https://qubixhifi.com/constellation</loc><priority>0.7</priority></url>
+  <url><loc>https://qubixhifi.com/brands/meyer-sound</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/pmc</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/avantgarde-acoustics</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/crestron-home</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/luxman</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/bowers-and-wilkins</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/sonos</loc><priority>0.6</priority></url>
+  <url><loc>https://qubixhifi.com/brands/wharfedale</loc><priority>0.6</priority></url>
 </urlset>
