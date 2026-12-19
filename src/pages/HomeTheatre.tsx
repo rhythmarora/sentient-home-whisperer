@@ -35,6 +35,8 @@ import privateTheatre from "@/assets/rooms/private-theatre.jpg";
 import cinemaScreen from "@/assets/experiences/cinema.jpg";
 import cinemaSeating from "@/assets/cinema/cine-room.jpg";
 import pmcDolbyAtmos from "@/assets/brands/pmc-dolby-atmos.png";
+import mediaRoom from "@/assets/rooms/living-room.jpg";
+import loungeCinema from "@/assets/rooms/bar-lounge.jpg";
 import { brandLogos } from "@/data/brandLogos";
 import thxCertificate from "@/assets/credentials/rhythm-thx-video-calibration.png";
 import meyerCertificate from "@/assets/credentials/rhythm-meyer-constellation.png";
@@ -168,14 +170,20 @@ const stages = [
 const roomTypes = [
   {
     label: "Dedicated cinema",
+    image: caseStudyAuditorium,
+    imageAlt: "Dedicated cinema with tiered red recliners and acoustic wall finishes",
     body: "A fully isolated, acoustically engineered room. Reference projection, tiered seating, Atmos immersion.",
   },
   {
     label: "Media room",
+    image: mediaRoom,
+    imageAlt: "Family media room with a large display and comfortable lounge seating",
     body: "A multipurpose space — large screen by night, family room by day. Concealed speakers, motorised screen.",
   },
   {
     label: "Lounge cinema",
+    image: loungeCinema,
+    imageAlt: "Entertainment lounge with a home bar and relaxed seating",
     body: "A relaxed entertainment lounge — bar, gaming, casual film nights. Optimised for ambience over absolute reference.",
   },
 ];
@@ -551,12 +559,23 @@ export default function HomeTheatre() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-8 border border-border rounded-sm bg-card/40"
+                className="border border-border rounded-sm bg-card/40 overflow-hidden"
               >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={r.image}
+                    alt={r.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6 lg:p-8">
                 <h3 className="font-display text-2xl font-medium mb-3">{r.label}</h3>
                 <p className="font-body text-sm text-muted-foreground leading-relaxed">
                   {r.body}
                 </p>
+                </div>
               </motion.div>
             ))}
           </div>
