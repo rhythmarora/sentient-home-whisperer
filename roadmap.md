@@ -9,3 +9,6 @@
 - [x] Remove empty team-photo boxes on the cinema page.
 - [ ] Add more real cinema projects when photos and project details arrive; the unfinished portfolio is hidden from the ad landing page meanwhile.
 - [x] Use uploaded CEDIA Certified, RP22 and CPD artwork in the ticker; omit RP32 from this section.
+
+- [ ] Select original @qubixhifi videos for cinema-page recommendations; awaiting Instagram access or direct Reel links.
+- [ ] Identify selected permission-approved customer stories; awaiting approved names and photographs or quotations.
