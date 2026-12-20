@@ -334,6 +334,9 @@ export function HomeTheatreCost() {
               plan to our Experience Center at {OFFICE_STREET}, Bangalore {OFFICE_PIN}.
             </p>
             <div className="flex flex-col gap-3 font-body text-sm">
+              <Link to="/home-automation-cost-bangalore" className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+                Explore the 2027 Home Automation Guide <ArrowRight className="w-4 h-4" />
+              </Link>
               <Link to="/home-theatre" className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 How we design a home theatre <ArrowRight className="w-4 h-4" />
               </Link>

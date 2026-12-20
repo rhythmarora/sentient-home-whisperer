@@ -16,4 +16,6 @@
 - [x] Publish the 2027 home theatre cost guide at /home-theatre-cost-bangalore with the owner's five tiers, linked from the home theatre page.
 - [x] Expand the cinema tiers with suitability, layout explanations, room planning and experience comparisons while retaining confirmed prices.
 - [ ] Add owner-confirmed room dimensions, equipment schedules and price inclusions to the cinema tiers; awaiting the owner's specifications, including GST treatment.
-- [ ] Add home AV and automation cost guides; awaiting the owner's confirmed tiers and price ranges for each.
+- [ ] Add home AV cost guide; awaiting the owner's confirmed tiers and price ranges.
+- [x] Create and check the 2027 Home Automation guide focused on wired KNX and Crestron, with prominent links.
+- [ ] Add confirmed automation starting prices and configurations; owner will share the ranges, so no price figures are published yet.

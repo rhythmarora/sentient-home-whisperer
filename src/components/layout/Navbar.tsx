@@ -18,7 +18,13 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Brands", href: "/brands" },
   { label: "Cinema", href: "/home-theatre" },
-  { label: "Cost Guides", href: "/home-theatre-cost-bangalore" },
+  {
+    label: "Cost Guides",
+    dropdown: [
+      { label: "2027 Home Theatre", href: "/home-theatre-cost-bangalore" },
+      { label: "2027 Home Automation", href: "/home-automation-cost-bangalore" },
+    ],
+  },
   {
     label: "Who It's For",
     dropdown: [
@@ -44,6 +50,9 @@ function DesktopDropdown({ item }: { item: NavItem }) {
   return (
     <div className="relative" onMouseEnter={enter} onMouseLeave={leave}>
       <button
+        onClick={() => setOpen(true)}
+        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+        aria-expanded={open}
         className={`flex items-center gap-1 font-body text-sm font-medium tracking-wide transition-colors duration-300 hover:text-foreground ${
           isActive ? "text-foreground" : "text-ivory"
         }`}
@@ -179,6 +188,7 @@ export default function Navbar() {
                   <div key={item.label} className="w-full max-w-xs text-center">
                     <button
                       onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
+                      aria-expanded={mobileExpanded === item.label}
                       className="font-display text-2xl text-foreground flex items-center gap-2 mx-auto"
                     >
                       {item.label}
@@ -194,7 +204,7 @@ export default function Navbar() {
                         >
                           <div className="flex flex-col items-center gap-3 pt-3">
                             {item.dropdown.map((sub) => (
-                              <Link key={sub.href} to={sub.href} className="font-body text-lg text-silver hover:text-foreground transition-colors">
+                              <Link key={sub.href} to={sub.href} onClick={() => setMobileOpen(false)} className="font-body text-lg text-silver hover:text-foreground transition-colors">
                                 {sub.label}
                               </Link>
                             ))}

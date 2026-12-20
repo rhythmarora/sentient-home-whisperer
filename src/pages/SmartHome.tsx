@@ -123,6 +123,12 @@ export default function SmartHome() {
       </section>
 
       <section className="pb-24 px-6">
+        <div className="max-w-7xl mx-auto mb-8">
+          <Link to="/home-automation-cost-bangalore" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-border bg-card p-6">
+            <span><span className="block font-body text-xs tracking-wider uppercase text-primary mb-2">Plan your investment</span><span className="font-display text-2xl">2027 Home Automation Guide</span><span className="block font-body text-sm text-muted-foreground mt-2">Wired KNX and Crestron, reference scopes and what shapes the cost.</span></span>
+            <ArrowRight className="w-5 h-5 shrink-0" />
+          </Link>
+        </div>
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pillars.map((p, i) => (
             <motion.div

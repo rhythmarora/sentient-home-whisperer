@@ -29,6 +29,7 @@ import GoogleAnalytics from "./components/GoogleAnalytics";
 import { ContactClickTracker } from "./components/ContactClickTracker";
 import { Privacy } from "./pages/Privacy";
 import { HomeTheatreCost } from "./pages/HomeTheatreCost";
+import { HomeAutomationCost } from "./pages/HomeAutomationCost";
 import { LegacyHomeTheatreRedirect } from "./components/LegacyHomeTheatreRedirect";
 
 import NotFound from "./pages/NotFound";
@@ -69,6 +70,7 @@ const App = () => (
             <Route path="/smart-home" element={<SmartHome />} />
             <Route path="/home-theatre" element={<HomeTheatre />} />
             <Route path="/home-theatre-cost-bangalore" element={<HomeTheatreCost />} />
+            <Route path="/home-automation-cost-bangalore" element={<HomeAutomationCost />} />
             <Route path="/home-theatres" element={<LegacyHomeTheatreRedirect />} />
             <Route path="/privacy" element={<Privacy />} />
             
