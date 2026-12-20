@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Replace the bare missing-page screen with Qubix navigation and contact details; verify old home theatre links redirect without losing campaign tags.
 - [x] Restructure the cinema landing page around the complete offering, real project proof and an inline “Discuss my cinema project” enquiry; keep the existing opening photo.
 - [x] Verify cinema enquiries save with campaign tracking, show success only after saving, and reach the existing notification path.
 - [x] Shorten opening sections on the homepage, Cinema, Experience Center, Constellation, brands, Builders and Architects; verify desktop and phone layouts.
