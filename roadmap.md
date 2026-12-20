@@ -14,4 +14,6 @@
 - [ ] Select original @qubixhifi videos for cinema-page recommendations; awaiting access to @qubixhifi or direct Reel links; the connected account verified as @rhythmarora, so its posts were not reviewed.
 - [ ] Identify selected permission-approved customer stories; awaiting approved names and photographs or quotations.
 - [x] Publish the 2027 home theatre cost guide at /home-theatre-cost-bangalore with the owner's five tiers, linked from the home theatre page.
+- [x] Expand the cinema tiers with suitability, layout explanations, room planning and experience comparisons while retaining confirmed prices.
+- [ ] Add owner-confirmed room dimensions, equipment schedules and price inclusions to the cinema tiers; awaiting the owner's specifications, including GST treatment.
 - [ ] Add home AV and automation cost guides; awaiting the owner's confirmed tiers and price ranges for each.

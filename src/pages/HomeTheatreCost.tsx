@@ -59,7 +59,7 @@ const questions = [
   },
   {
     q: "What is included in these figures?",
-    a: "Each configuration covers the design, the acoustic work, the sound and picture system, seating, control and calibration described for that tier. Your final scope and figure follow a visit to your room.",
+    a: "The configurations describe the intended design, acoustic work, sound and picture system, seating and control for each reference room. They are not a fixed bill of quantities. The written proposal confirms equipment, building work, installation, calibration, exclusions and tax treatment for your project.",
   },
   {
     q: "Do I need a dedicated room?",
@@ -212,6 +212,10 @@ export function HomeTheatreCost() {
                   </div>
                 </div>
                 </div>
+                <div className="px-6 md:px-8 pt-6">
+                  <h4 className="font-body text-xs tracking-wider uppercase text-primary mb-2">Best suited for</h4>
+                  <p className="font-body text-sm text-foreground/90 leading-relaxed">{t.bestFor}</p>
+                </div>
                 <div className="grid md:grid-cols-2 gap-8 p-6 md:p-8">
                   <div>
                     <h4 className="font-body text-xs tracking-wider uppercase text-muted-foreground mb-3">Sound &amp; picture</h4>
@@ -224,6 +228,20 @@ export function HomeTheatreCost() {
                     <ul className="space-y-2 font-body text-sm text-foreground/90 leading-relaxed list-disc pl-5">
                       {t.room.map((s) => <li key={s}>{s}</li>)}
                     </ul>
+                  </div>
+                </div>
+                <div className="grid lg:grid-cols-3 gap-6 p-6 md:p-8 border-t border-border bg-background/30">
+                  <div>
+                    <h4 className="font-display text-xl font-medium mb-3">The layout, explained</h4>
+                    <p className="font-body text-sm text-muted-foreground leading-relaxed">{t.layoutExplanation}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-display text-xl font-medium mb-3">Plan for the room</h4>
+                    <p className="font-body text-sm text-muted-foreground leading-relaxed">{t.planningNote}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-display text-xl font-medium mb-3">What makes it different</h4>
+                    <p className="font-body text-sm text-muted-foreground leading-relaxed">{t.experience}</p>
                   </div>
                 </div>
               </article>
@@ -273,6 +291,23 @@ export function HomeTheatreCost() {
 
       <section className="py-16 px-6 bg-card/30" aria-labelledby="cost-questions">
         <div className="max-w-3xl mx-auto">
+          <div className="border border-border p-6 md:p-8 mb-12">
+            <h2 className="font-display text-2xl md:text-3xl font-medium mb-4">Before comparing quotations</h2>
+            <p className="font-body text-sm text-muted-foreground leading-relaxed mb-4">
+              Compare the complete scope, not just the speaker count. Ask for these points in writing:
+            </p>
+            <ul className="list-disc pl-5 space-y-2 font-body text-sm text-foreground/90 leading-relaxed">
+              <li>Finished room dimensions, ceiling height, seats, rows and viewing distance.</li>
+              <li>Exact equipment models, screen size and the proposed speaker layout.</li>
+              <li>Acoustic treatment versus sound isolation, with the building work clearly identified.</li>
+              <li>Seating, interiors, wiring, electrical work and air-conditioning responsibilities.</li>
+              <li>Installation, calibration, handover, warranty and ongoing support.</li>
+              <li>GST treatment and any exclusions or site-dependent costs.</li>
+            </ul>
+            <p className="font-body text-xs text-muted-foreground leading-relaxed mt-4">
+              The ranges above are indicative. Your project proposal—not this reference guide—defines the final inclusions and investment.
+            </p>
+          </div>
           <h2 id="cost-questions" className="font-display text-3xl md:text-5xl font-medium mb-10">
             Common questions
           </h2>
