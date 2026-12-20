@@ -18,6 +18,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Brands", href: "/brands" },
   { label: "Cinema", href: "/home-theatre" },
+  { label: "Cost Guides", href: "/home-theatre-cost-bangalore" },
   {
     label: "Who It's For",
     dropdown: [
@@ -125,7 +126,7 @@ export default function Navbar() {
               <img src={qubixLogo} alt="Qubix" className="h-8 w-auto" />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navItems.map((item) =>
                 item.dropdown ? (
                   <DesktopDropdown key={item.label} item={item} />

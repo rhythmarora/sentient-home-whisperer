@@ -473,6 +473,14 @@ export default function HomeTheatre() {
               <a href="#cinema-enquiry" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 font-body text-sm font-medium hover:bg-foreground/90">Discuss my cinema project<ArrowRight className="h-4 w-4" /></a>
               <a href="#experience-cinema" className="font-body text-sm text-foreground underline underline-offset-4">Visit The Purple Room</a>
             </div>
+            <Link to="/home-theatre-cost-bangalore" className="mt-6 flex items-center justify-between gap-4 max-w-xl border border-primary/40 bg-background/70 rounded-sm px-5 py-4 hover:border-primary transition-colors group">
+              <span>
+                <span className="block font-body text-xs tracking-[0.15em] uppercase text-primary mb-1">Plan your investment</span>
+                <span className="block font-body text-sm font-medium text-foreground">2027 Home Theatre Cost Guide</span>
+                <span className="block font-body text-xs text-muted-foreground mt-1">Compare five reference tiers, configurations and indicative prices.</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-primary group-hover:translate-x-1 transition-transform" />
+            </Link>
             <p className="font-body text-xs text-muted-foreground mt-7">THX-trained team · CEDIA RP22 design · Featured in Hidden Wires</p>
           </div>
           <div id="cinema-enquiry" className="scroll-mt-28"><CinemaEnquiryForm /></div>
@@ -484,6 +492,7 @@ export default function HomeTheatre() {
           <a href="#cinema-project" className="hover:text-foreground">A real Bangalore cinema</a>
           <a href="#experience-cinema" className="hover:text-foreground">Experience it first</a>
           <a href="#cinema-process" className="hover:text-foreground">How it works</a>
+          <Link to="/home-theatre-cost-bangalore" className="text-primary hover:text-foreground font-medium">2027 Cost Guide</Link>
           <a href="#cinema-questions" className="hover:text-foreground">Your questions</a>
         </div>
       </nav>
