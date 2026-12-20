@@ -19,3 +19,5 @@
 - [ ] Add home AV cost guide; awaiting the owner's confirmed tiers and price ranges.
 - [x] Create and check the 2027 Home Automation guide focused on wired KNX and Crestron, with prominent links.
 - [ ] Add confirmed automation starting prices and configurations; owner will share the ranges, so no price figures are published yet.
+
+- [ ] Set up the first ad campaign: brief saved in Files; budget about ₹2,000 a day agreed; awaiting what to promote, Google Ads account confirmation, channel choice and conversion tag.
