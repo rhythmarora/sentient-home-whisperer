@@ -20,4 +20,4 @@
 - [x] Create and check the 2027 Home Automation guide focused on wired KNX and Crestron, with prominent links.
 - [ ] Add confirmed automation starting prices and configurations; owner will share the ranges, so no price figures are published yet.
 
-- [ ] Set up the first ad campaign ("Best Home Theatre In Bangalore", about ₹2,000 a day): Google Ads account Qubix Corp Website linked; competitor research saved in Files; owner chose all Google channels (Performance Max); awaiting business name, logo and image choices, then images, wording, enquiry tracking tag and exact spend approval.
+- [ ] Set up the first ad campaign ("Best Home Theatre In Bangalore", about ₹2,000 a day): Google Ads account Qubix Corp Website linked; competitor research saved in Files; owner chose all Google channels (Performance Max); business name Qubix HiFi and uploaded logo confirmed; owner chose an even mix of all three picture directions. Purple Room photograph confirmed as the actual cinema. Finish images after approval of added wording; then enquiry tracking, publication checks and exact spend approval.
