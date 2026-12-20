@@ -683,12 +683,15 @@ export default function HomeTheatre() {
           <p className="font-body text-sm tracking-[0.2em] uppercase text-platinum/80 mb-8">
             Our reference cinema. The blueprint for yours.
           </p>
+          <p className="font-display text-2xl md:text-3xl text-foreground mb-8 max-w-3xl mx-auto">
+            A true 40-channel cinema system. Not 5.1. Not 7.1. <span className="italic text-gold-gradient">It's 32.8 channels.</span>
+          </p>
           <p className="font-body text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             At our 12-zone Experience Centre on Museum Road, The Purple Room Cinema is the only Constellation-powered cinema in the country — built around a Meyer Sound Constellation acoustic system, immersive object playback, reference-grade projection, and a room engineered to CEDIA RP22. We invite every serious client to audition it before specifying their own. It is the most honest way to understand what your room could become.
           </p>
           <div className="mt-12 border-y border-border py-5">
             <p className="font-body text-[10px] md:text-xs tracking-[0.3em] uppercase text-platinum/80 leading-loose">
-              Acoustic system: Meyer Sound Constellation · Calibration: Trinnov · Acoustic design: EASE-modelled · Reference content: 4K HDR Dolby Vision + Atmos masters
+              Acoustic system: Meyer Sound Constellation · Layout: 32.8 (40 channels) · Calibration: Trinnov · Acoustic design: EASE-modelled · Reference content: 4K HDR Dolby Vision + Atmos masters
             </p>
           </div>
           <div className="mt-10">
