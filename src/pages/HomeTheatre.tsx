@@ -450,8 +450,8 @@ export default function HomeTheatre() {
   return (
     <Layout>
       <SEO
-        title="Home Theatre Design in Bangalore | The Purple Room Cinema by Qubix"
-        description="Private home cinemas designed, built and calibrated in Bangalore. Audition The Purple Room — India's only Meyer Sound Constellation cinema. Reference Atmos, 4K HDR projection, soundproofed acoustic shell."
+        title="Home Theatre Design & Installation in Bangalore"
+        description="Home theatre design and installation in Bangalore by Qubix. Acoustics, interiors, immersive sound, picture, seating and calibration — experience The Purple Room Cinema at our Museum Road centre."
         path="/home-theatre"
         image={caseStudyAuditorium}
         jsonLd={jsonLd}
@@ -463,9 +463,9 @@ export default function HomeTheatre() {
         <div className="absolute inset-0 bg-background/80" />
         <div className="relative z-10 max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.2fr_1fr] items-center gap-10 lg:gap-16">
           <div>
-            <p className="font-body text-xs tracking-[0.25em] uppercase text-primary mb-5">Home theatre design · Bangalore</p>
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] mb-6">Your home.<br />Your <span className="italic text-primary">cinema.</span></h1>
-            <p className="font-body text-base md:text-lg text-foreground leading-relaxed max-w-xl mb-6">Private home cinemas, designed, built and calibrated by Qubix. From the acoustic room and interiors to immersive sound, picture, seating and effortless control — one team brings it all together.</p>
+            <p className="font-body text-xs tracking-[0.25em] uppercase text-primary mb-5">Home theatre design & installation in Bangalore</p>
+            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] mb-6">Your home theatre.<br /><span className="italic text-primary">Designed around you.</span></h1>
+            <p className="font-body text-base md:text-lg text-foreground leading-relaxed max-w-xl mb-6">Private home theatres, designed, built and calibrated by Qubix in Bangalore. From the acoustic room and interiors to immersive sound, picture, seating and effortless control — one team brings it all together.</p>
             <ul className="space-y-3 font-body text-sm text-foreground mb-8">
               {["Dedicated cinemas, media rooms & lounge cinemas", "Acoustics, interiors, installation & calibration", "Experience it first at our Museum Road centre"].map(item => <li key={item} className="flex gap-3 items-start"><Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />{item}</li>)}
             </ul>
