@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
-import { getAttribution } from "@/lib/attribution";
+import { getAttribution, measurementPath } from "@/lib/attribution";
+import { canTrack, readChoice } from "@/lib/consent";
 import { trackLead } from "@/lib/tracking";
 import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
 
@@ -31,7 +32,8 @@ const clean = (value: string | undefined, max: number): string | null => {
  * Throws when the lead could not be saved — callers show the success state only after it resolves.
  */
 export async function submitLead(input: LeadInput): Promise<void> {
-  const attribution = getAttribution();
+  const adsAllowed = await canTrack("advertising");
+  const attribution = adsAllowed ? getAttribution() : {};
   const details: Record<string, string> = {};
   for (const [key, value] of Object.entries(input.details ?? {})) {
     if (value) details[key] = String(value).slice(0, 500);
@@ -48,8 +50,8 @@ export async function submitLead(input: LeadInput): Promise<void> {
     interest: clean(input.interest, 200),
     source_form: input.sourceForm,
     source: input.sourceForm,
-    page_path: (window.location.pathname + window.location.search).slice(0, 500),
-    metadata: details,
+    page_path: measurementPath(window.location.pathname + window.location.search, adsAllowed).slice(0, 500),
+    metadata: { ...details, measurement_consent: { notice: "qubix-cookies-v1", recorded_at: new Date().toISOString(), advertising: readChoice("advertising") ?? (adsAllowed ? "regional-permission" : "not-granted"), analytics: readChoice("analytics") ?? "regional-default" } },
     utm_source: attribution.utm_source ?? null,
     utm_medium: attribution.utm_medium ?? null,
     utm_campaign: attribution.utm_campaign ?? null,
@@ -64,7 +66,7 @@ export async function submitLead(input: LeadInput): Promise<void> {
   if (error) throw new Error(error.message || "Lead could not be saved");
 
   // 2. Conversion events — only for leads someone can follow up on.
-  if (row.phone || row.email) trackLead(input.sourceForm);
+  if (row.phone || row.email) void trackLead(input.sourceForm);
 
   // 3. Notify the sales team (non-blocking: the lead is already saved).
   supabase.functions

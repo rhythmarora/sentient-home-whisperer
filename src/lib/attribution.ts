@@ -1,3 +1,4 @@
+import { canTrack } from "@/lib/consent";
 // Campaign attribution: read once from the landing URL, kept for the browser session.
 export const ATTRIBUTION_KEYS = [
   "utm_source",
@@ -15,7 +16,11 @@ export type Attribution = Partial<Record<AttributionKey, string>>;
 const STORAGE_KEY = "qubix_attribution";
 
 /** Store the campaign tags found in the URL. A page load without tags keeps what was stored. */
-export function captureAttribution(search: string = window.location.search): void {
+export async function captureAttribution(search: string = window.location.search): Promise<void> {
+  if (!await canTrack("advertising")) {
+    clearAttribution();
+    return;
+  }
   try {
     const params = new URLSearchParams(search);
     const found: Attribution = {};
@@ -44,4 +49,17 @@ export function getAttribution(): Attribution {
   } catch {
     return {};
   }
+}
+
+export function clearAttribution(): void {
+  try { window.sessionStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
+}
+
+/** Do not retain advertising click identifiers in ordinary page URLs after an opt-out. */
+export function measurementPath(path: string, advertisingAllowed: boolean): string {
+  if (advertisingAllowed) return path;
+  const url = new URL(path, window.location.origin);
+  url.searchParams.delete("gclid");
+  url.searchParams.delete("fbclid");
+  return url.pathname + url.search + url.hash;
 }

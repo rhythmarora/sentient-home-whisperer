@@ -26,6 +26,7 @@ import HomeTheatre from "./pages/HomeTheatre";
 
 import ScrollToTop from "./components/ScrollToTop";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import { CookieConsent } from "./components/CookieConsent";
 import { ContactClickTracker } from "./components/ContactClickTracker";
 import { Privacy } from "./pages/Privacy";
 import { HomeTheatreCost } from "./pages/HomeTheatreCost";
@@ -46,6 +47,7 @@ const App = () => (
           <ScrollToTop />
           <GoogleAnalytics />
           <ContactClickTracker />
+          <CookieConsent />
 
           <Routes>
             <Route path="/" element={<Index />} />

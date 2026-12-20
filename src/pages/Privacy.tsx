@@ -41,12 +41,11 @@ export function Privacy() {
               <span className="text-foreground">How you reached us.</span> With each enquiry we also save the page
               it was sent from and, if you arrived through an advertisement or campaign link, the campaign tags and
               click identifiers in that link (utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid and
-              fbclid). These are kept in your browser only for the current visit and attached to your enquiry.
+              fbclid). When advertising measurement is permitted, these are kept in your browser only for the current visit and attached to your enquiry. We also record the measurement permission and notice version with the enquiry.
             </p>
             <p>
               <span className="text-foreground">How the site is used.</span> We count basic visit statistics for
-              every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't
-              identify you. See "Analytics and advertising tools" below for the other measurement tools on this site.
+              every visitor: pages visited, time on page, page speed and errors. This does not identify you. See "Analytics and advertising tools" below for the other measurement tools on this site.
             </p>
           </Section>
 
@@ -75,12 +74,7 @@ export function Privacy() {
           <Section title="Analytics and advertising tools">
             <p>
               <span className="text-foreground">Lovable visitor analytics.</span> This site is hosted on Lovable,
-              which provides visitor analytics for us. It uses no cookies, stores nothing on your device, doesn't keep
-              IP addresses and doesn't identify visitors. It records the pages visited, where visitors came from,
-              their country, browser, operating system and device type, how long they stay, how fast pages load,
-              errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries
-              for a year. We record clicks and other actions for every visitor, unless your browser sends a Global
-              Privacy Control signal. Lovable collects this data for us.{" "}
+              which provides visitor analytics for us. We count visits without identifying you. Optional click measurement follows your analytics choice and your browser’s Global Privacy Control signal. Lovable collects this data for us.{" "}
               <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
                 Lovable's privacy policy
               </a>{" "}
@@ -128,11 +122,13 @@ export function Privacy() {
             </p>
           </Section>
 
+          <Section title="Google Ads enquiry measurement">
+            <p>When advertising measurement is permitted, we send Google an event after an enquiry has been saved successfully. It identifies the website enquiry conversion, not the name, email, phone or message you entered. Google and Meta receive page and event information to measure advertising results and support advertising optimisation and personalisation. We do not enable enhanced conversion customer matching.</p>
+          </Section>
           <Section title="Your choices">
-            <p>
-              You can ask us what details we hold about you, ask us to correct them, or ask us to delete them, using
-              the contact details below. You can also block or clear cookies in your browser settings.
-            </p>
+            <p>Visitors from Europe/EEA, the UK, Switzerland and Canada are shown a cookie choice. Where location cannot be established, we also ask. Optional analytics and advertising are separate choices; rejecting either keeps that measurement off. Elsewhere, measurement runs unless you opt out. Your browser’s Global Privacy Control signal disables optional measurement.</p>
+            <p>Use Cookie settings in the footer on any page to change or withdraw your permission. Changes apply to new events immediately; previously blocked enquiries are not sent later. The choice is stored on your device, with its time, for up to a year after acceptance or 183 days after refusal. In Canada outside Quebec, Google Consent Mode defaults permit measurement until rejection, but this site also waits for permission before loading its Google or Meta tags.</p>
+            <p>You can ask us what details we hold about you, ask us to correct them, or ask us to delete them, using the contact details below. You can also block or clear cookies in your browser settings.</p>
           </Section>
 
           <Section title="Who to contact">

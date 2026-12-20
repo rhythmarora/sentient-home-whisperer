@@ -1,30 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
+import { onConsentChange, canTrack } from "@/lib/consent";
+import { captureAttribution, clearAttribution } from "@/lib/attribution";
+import { initialiseTracking, trackPage } from "@/lib/tracking";
 
 const GoogleAnalytics = () => {
   const location = useLocation();
-  // The gtag config call in index.html already reports the first page view.
-  const isFirstLoad = useRef(true);
-
   useEffect(() => {
-    if (isFirstLoad.current) {
-      isFirstLoad.current = false;
-      return;
-    }
-    window.gtag?.("event", "page_view", {
-      page_path: location.pathname + location.search,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
+    void trackPage(location.pathname + location.search);
   }, [location.pathname, location.search]);
-
+  useEffect(() => onConsentChange(() => {
+    // Permission changes initialise tags, but never replay earlier page views or outcomes.
+    void initialiseTracking();
+    void canTrack("advertising").then((allowed) => {
+      if (!allowed) clearAttribution(); else void captureAttribution();
+    });
+  }), []);
   return null;
 };
-
 export default GoogleAnalytics;

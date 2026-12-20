@@ -97,6 +97,8 @@ export default function Footer() {
             <Link to="/privacy" className="hover:text-foreground transition-colors">
               Privacy Policy
             </Link>
+            {" · "}
+            <button type="button" className="hover:text-foreground transition-colors" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>Cookie settings</button>
           </p>
         </div>
       </div>
