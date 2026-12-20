@@ -316,7 +316,7 @@ const techSpec = [
 const faqs = [
   {
     q: "How much does a private home cinema cost in Bangalore?",
-    a: "Investment depends on your room, seating, acoustic work, picture and sound system, and interior finishes. We discuss the scope and an appropriate investment range after understanding your home — rather than offering a one-size-fits-all equipment package.",
+    a: "Our home theatres in Bangalore start from ₹15 lakh for a media room, dedicated private cinemas from ₹30 lakh, reference cinemas from ₹60 lakh, and Meyer Sound Constellation rooms from ₹3 crore. These are indicative 2027 figures for complete rooms; yours depends on the room, seating, acoustic work, picture and sound system, and interior finishes. Our cost guide sets out each configuration.",
   },
   {
     q: "How long does it take to design and build?",
@@ -352,7 +352,7 @@ const faqs = [
   },
 ];
 
-export function CinemaEnquiryForm() {
+export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sourceForm?: string } = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -365,7 +365,7 @@ export function CinemaEnquiryForm() {
     setFailed(false);
     try {
       await submitLead({
-        sourceForm: "Cinema Landing Form",
+        sourceForm,
         name: String(values.get("name") ?? ""),
         phone: String(values.get("phone") ?? ""),
         message: String(values.get("message") ?? ""),
@@ -908,7 +908,12 @@ export default function HomeTheatre() {
               </AccordionItem>
             ))}
           </Accordion>
-
+          <p className="font-body text-sm text-muted-foreground text-center mt-8">
+            Want indicative figures for each kind of room?{" "}
+            <Link to="/home-theatre-cost-bangalore" className="text-foreground underline hover:text-primary transition-colors">
+              Read our 2027 home theatre cost guide
+            </Link>
+          </p>
         </div>
       </section>
 
