@@ -5,6 +5,21 @@ import SEO from "@/components/SEO";
 import { CinemaEnquiryForm } from "@/pages/HomeTheatre";
 import { cinemaTiers, CINEMA_GUIDE_YEAR } from "@/data/cinemaTiers";
 import { OFFICE_STREET, OFFICE_PIN } from "@/lib/business";
+import { brandLogos } from "@/data/brandLogos";
+import purpleRoom from "@/assets/cinema/purple-room-hero.jpg";
+import mediaRoom from "@/assets/rooms/living-room.jpg";
+import privateTheatre from "@/assets/rooms/private-theatre.jpg";
+import cinemaRoom from "@/assets/cinema/cine-room.jpg";
+import auditorium from "@/assets/cinema/case-study-auditorium.jpg";
+
+const tierImages = {
+  D: { src: mediaRoom, alt: "Living-room cinema inspiration" },
+  C: { src: privateTheatre, alt: "Dedicated private theatre inspiration" },
+  B: { src: cinemaRoom, alt: "Reference cinema seating and interiors inspiration" },
+  A: { src: auditorium, alt: "Private auditorium design inspiration" },
+  S: { src: purpleRoom, alt: "Immersive cinema design inspiration" },
+};
+const guideBrands = ["Wharfedale", "PMC", "REL (Subwoofer)", "Trinnov", "Meyer Sound", "Sony BRAVIA", "Christie", "SIM2"];
 
 const PATH = "/home-theatre-cost-bangalore";
 const lowest = cinemaTiers[0];
@@ -107,6 +122,16 @@ export function HomeTheatreCost() {
             These are indicative {CINEMA_GUIDE_YEAR} figures for complete rooms, not equipment packages. Every
             cinema is designed around its room, so your figure follows a conversation and a site visit.
           </p>
+          <figure className="mt-8">
+            <img
+              src={purpleRoom}
+              alt="Cinema interiors with a large screen and immersive lighting"
+              className="w-full aspect-[16/9] md:aspect-[21/9] object-cover rounded-sm"
+            />
+            <figcaption className="font-body text-xs text-muted-foreground mt-3">
+              A room-first approach: picture, sound, seating and lighting designed together.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -153,21 +178,31 @@ export function HomeTheatreCost() {
           <h2 id="cost-tiers" className="font-display text-3xl md:text-5xl font-medium mb-10">
             The five reference configurations
           </h2>
+          <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
+            Images illustrate room styles, not the exact configuration or a completed project at the stated price.
+          </p>
           <div className="space-y-6">
             {cinemaTiers.map((t) => (
               <article
                 key={t.id}
                 id={`tier-${t.id.toLowerCase()}`}
                 aria-label={`Tier ${t.id}: ${t.name}`}
-                className="scroll-mt-28 border border-border bg-card rounded-sm p-6 md:p-8"
+                className="scroll-mt-28 border border-border bg-card rounded-sm overflow-hidden"
               >
-                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6 pb-6 border-b border-border">
+                <div className="grid md:grid-cols-[2fr_3fr] border-b border-border">
+                  <img
+                    src={tierImages[t.id].src}
+                    alt={tierImages[t.id].alt}
+                    loading="lazy"
+                    className="w-full aspect-video md:aspect-auto md:h-[280px] object-cover"
+                  />
+                <div className="flex flex-col justify-center gap-5 p-6 md:p-8">
                   <div>
                     <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-2">Tier {t.id}</p>
                     <h3 className="font-display text-2xl md:text-3xl font-medium">{t.name}</h3>
                     <p className="font-body text-sm text-muted-foreground mt-1">{t.scope}</p>
                   </div>
-                  <div className="md:text-right">
+                  <div>
                     <p className="font-body text-xs tracking-wider uppercase text-muted-foreground mb-1">
                       Indicative starting investment
                     </p>
@@ -176,7 +211,8 @@ export function HomeTheatreCost() {
                     </p>
                   </div>
                 </div>
-                <div className="grid md:grid-cols-2 gap-8">
+                </div>
+                <div className="grid md:grid-cols-2 gap-8 p-6 md:p-8">
                   <div>
                     <h4 className="font-body text-xs tracking-wider uppercase text-muted-foreground mb-3">Sound &amp; picture</h4>
                     <ul className="space-y-2 font-body text-sm text-foreground/90 leading-relaxed list-disc pl-5">
@@ -191,6 +227,26 @@ export function HomeTheatreCost() {
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 px-6 border-b border-border" aria-labelledby="guide-technology">
+        <div className="max-w-5xl mx-auto">
+          <p className="font-body text-xs tracking-[0.3em] uppercase text-primary mb-3">Sound &amp; picture</p>
+          <h2 id="guide-technology" className="font-display text-3xl md:text-4xl font-medium mb-4">
+            Technology behind the experience
+          </h2>
+          <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-3xl mb-8">
+            Selected brands from our cinema ecosystem. These are examples, not a fixed equipment list for every tier;
+            the final selection follows your room, performance goals and investment.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {guideBrands.map((brand) => (
+              <div key={brand} className="border border-border bg-card/30 h-28 flex items-center justify-center p-6">
+                <img src={brandLogos[brand]} alt={`${brand} logo`} loading="lazy" className="w-full max-w-[150px] max-h-14 object-contain brightness-0 invert" />
+              </div>
             ))}
           </div>
         </div>
