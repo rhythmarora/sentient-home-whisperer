@@ -35,4 +35,4 @@
 - [ ] Re-check where the ads showed after a full day with the blocks (from 23 Dec 2026) and block new poor sites.
 - [ ] Publish the site so the cinema qualification questions and the low-budget rule go live; waits on the owner.
 
-- [ ] Plan two new campaigns, "Meyer Sound home theatre" and "Crestron home automation"; ₹500 a day each, Bengaluru only; research done 21 Dec 2026 (brand-name searches are about 10–20 a month in Bengaluru); waiting on the owner's choice to widen the searches or stay brand-name only, then campaign type, wording and spend approval.
+- [ ] Plan two new campaigns, "Meyer Sound home theatre" and "Crestron home automation": Google Search, ₹500 a day each, Bengaluru only, wider searches (owner, 21 Dec 2026). Search words and ad wording shown in chat; waiting on the owner's approval of both, then the pre-launch checks on the two brand pages and spend approval.
