@@ -11,7 +11,7 @@ import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
   const [searchParams] = useSearchParams();
 
   const buildDesignSummary = () => {
@@ -68,7 +68,7 @@ export default function Contact() {
       setForm({ name: "", email: "", phone: "", projectType: "", message: "" });
     } catch (err) {
       console.error("Contact form failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -208,7 +208,7 @@ export default function Contact() {
                     placeholder="What spaces are you designing? A private cinema, a Constellation room, whole-home audio? Tell us what matters most."
                   />
                 </div>
-                {failed && <LeadErrorNotice />}
+                {failed && <LeadErrorNotice error={failed} />}
                 <button
                   type="submit"
                   disabled={submitting}

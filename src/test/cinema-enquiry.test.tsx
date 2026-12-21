@@ -34,6 +34,14 @@ describe("cinema project enquiries", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Please enter your project city.");
   });
 
+  it("blocks a phone number made of letters", () => {
+    fillAndSubmit(false);
+    fireEvent.change(screen.getByLabelText("Phone number"), { target: { value: "Lllllkkkkl" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Cinema enquiry" }));
+    expect(submitLead).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Please enter a valid phone number with at least 10 digits.");
+  });
+
   it("accepts explicit uncertainty about budget, room type and size", async () => {
     fillAndSubmit(false);
     fireEvent.change(screen.getByLabelText("Planned budget"), { target: { value: "Need guidance" } });

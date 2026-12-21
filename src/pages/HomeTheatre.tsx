@@ -48,6 +48,7 @@ import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
 import { submitLead, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
 import { OFFICE_STREET, OFFICE_PIN, OFFICE_MAPS_URL } from "@/lib/business";
 import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { NAME_MESSAGE, PHONE_MESSAGE, nameProblem, phoneProblem } from "@/lib/contactChecks";
 import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const pillars = [
@@ -356,8 +357,8 @@ const faqs = [
 const cinemaBudgets = ["Below ₹15 lakh", "₹15–30 lakh", "₹30–60 lakh", "₹60 lakh–₹1 crore", "₹1–3 crore", "₹3 crore+", "Need guidance"] as const;
 const cinemaRooms = ["Dedicated cinema", "Media room", "Living room", "Need guidance"] as const;
 const cinemaEnquirySchema = z.object({
-  name: z.string().trim().min(1, "Please enter your name.").max(100),
-  phone: z.string().trim().regex(/^[+\d\s()-]{7,30}$/, "Please enter a valid phone number."),
+  name: z.string().trim().min(1, NAME_MESSAGE).max(100).refine(value => !nameProblem(value), NAME_MESSAGE),
+  phone: z.string().trim().max(30).refine(value => value.length > 0 && !phoneProblem(value), PHONE_MESSAGE),
   city: z.string().trim().min(2, "Please enter your project city.").max(100),
   budget: z.enum(cinemaBudgets),
   roomType: z.enum(cinemaRooms),
@@ -368,7 +369,7 @@ const cinemaEnquirySchema = z.object({
 export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sourceForm?: string } = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
   const [validationError, setValidationError] = useState("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -399,8 +400,8 @@ export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sour
         interest: "cinema",
       });
       setSubmitted(true);
-    } catch {
-      setFailed(true);
+    } catch (err) {
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -459,7 +460,7 @@ export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sour
         </div>
       </div>
       {validationError && <p role="alert" className="mt-4 font-body text-sm text-foreground">{validationError}</p>}
-      {failed && <LeadErrorNotice className="mt-4" />}
+      {failed && <LeadErrorNotice error={failed} className="mt-4" />}
       <button type="submit" disabled={submitting} className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 font-body text-sm font-medium hover:bg-foreground/90 disabled:opacity-60">{submitting ? "Sending your request…" : "Discuss my cinema project"}<ArrowRight className="h-4 w-4" /></button>
       <FormPrivacyNote className="mt-4" />
     </form>

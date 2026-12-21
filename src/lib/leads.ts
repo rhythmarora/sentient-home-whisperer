@@ -3,6 +3,7 @@ import { getAttribution, measurementPath } from "@/lib/attribution";
 import { canTrack, readChoice } from "@/lib/consent";
 import { trackLead } from "@/lib/tracking";
 import { pushLeadToZoho } from "@/hooks/useZohoSalesIQ";
+import { contactProblem, LeadValidationError } from "@/lib/contactChecks";
 
 export const SUPPORT_PHONE_DISPLAY = "+91 80502 00008";
 export const SUPPORT_PHONE_HREF = "tel:+918050200008";
@@ -30,8 +31,12 @@ const clean = (value: string | undefined, max: number): string | null => {
 /**
  * Saves the lead, then notifies the sales team and Zoho SalesIQ.
  * Throws when the lead could not be saved — callers show the success state only after it resolves.
+ * Throws LeadValidationError, before anything is saved or counted, when the contact details are junk.
  */
 export async function submitLead(input: LeadInput): Promise<void> {
+  const problem = contactProblem(input);
+  if (problem) throw new LeadValidationError(problem);
+
   const adsAllowed = await canTrack("advertising");
   const attribution = adsAllowed ? getAttribution() : {};
   const details: Record<string, string> = {};

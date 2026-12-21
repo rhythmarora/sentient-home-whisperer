@@ -5,11 +5,28 @@ import { z } from 'npm:zod@3';
 // to forward it to MDash (which also posts the Zoho Cliq notification).
 const text = (max: number) => z.string().trim().max(max).nullish();
 
+// Same rules as src/lib/contactChecks.ts and the leads table trigger: a junk number is never forwarded.
+const phoneLooksReal = (value: string | null | undefined): boolean => {
+  const phone = (value ?? '').trim();
+  if (!phone) return true;
+  if (!/^[+\d\s().-]+$/.test(phone)) return false;
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) return false;
+  let national = digits.replace(/^0+/, '');
+  if (national.length === 12 && national.startsWith('91')) national = national.slice(2);
+  if (new Set(national).size < 3) return false;
+  return !'01234567890123456789'.includes(national) && !'98765432109876543210'.includes(national);
+};
+const emailLooksReal = (value: string | null | undefined): boolean => {
+  const email = (value ?? '').trim();
+  return !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+};
+
 const LeadSchema = z
   .object({
     name: text(100),
-    email: text(255),
-    phone: text(30),
+    email: text(255).refine(emailLooksReal, 'Invalid email address'),
+    phone: text(30).refine(phoneLooksReal, 'Invalid phone number'),
     property_type: text(100),
     project_type: text(100),
     budget_range: text(100),

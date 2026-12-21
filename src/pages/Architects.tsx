@@ -59,7 +59,7 @@ export default function Architects() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", firm: "", projectStage: "", message: "", wantSpecs: false });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,7 +79,7 @@ export default function Architects() {
       setSubmitted(true);
     } catch (err) {
       console.error("Architects enquiry failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -392,7 +392,7 @@ export default function Architects() {
                 <input type="checkbox" checked={form.wantSpecs} onChange={(e) => setForm({ ...form, wantSpecs: e.target.checked })} className="w-4 h-4 rounded border-graphite bg-void text-primary focus:ring-primary/50" />
                 <span className="font-body text-sm text-silver">I'd like to receive sample specifications (RCPs, BOQ format, product finish options)</span>
               </label>
-              {failed && <LeadErrorNotice />}
+              {failed && <LeadErrorNotice error={failed} />}
               <button type="submit" disabled={submitting} className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors disabled:opacity-50">
                 {submitting ? "Sending…" : "Start a Conversation"}
               </button>

@@ -1,6 +1,15 @@
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
+import { LeadValidationError } from "@/lib/contactChecks";
 
-export function LeadErrorNotice({ className = "" }: { className?: string }) {
+/** Pass the caught error: a contact-detail problem shows its own message, anything else the call/WhatsApp fallback. */
+export function LeadErrorNotice({ className = "", error }: { className?: string; error?: unknown }) {
+  if (error instanceof LeadValidationError) {
+    return (
+      <p role="alert" className={`font-body text-sm text-destructive ${className}`}>
+        {error.message}
+      </p>
+    );
+  }
   return (
     <p role="alert" className={`font-body text-sm text-destructive ${className}`}>
       We couldn't send your request. Please call{" "}

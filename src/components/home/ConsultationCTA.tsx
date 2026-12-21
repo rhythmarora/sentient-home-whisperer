@@ -17,7 +17,7 @@ export default function ConsultationCTA() {
   const [form, setForm] = useState({ name: "", phone: "", message: "", slot: timeslots[1], sendMessageFirst: true });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +38,7 @@ export default function ConsultationCTA() {
       setSubmitted(true);
     } catch (err) {
       console.error("Callback request failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -135,7 +135,7 @@ export default function ConsultationCTA() {
         </span>
       </label>
 
-      {failed && <LeadErrorNotice />}
+      {failed && <LeadErrorNotice error={failed} />}
       <button
         type="submit"
         disabled={submitting}

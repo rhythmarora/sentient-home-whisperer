@@ -8,6 +8,13 @@
       "when": 1797689508732,
       "tag": "0000_leads_tracking_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797824579868,
+      "tag": "0001_validate_lead_contact_details",
+      "breakpoints": true
     }
   ]
 }

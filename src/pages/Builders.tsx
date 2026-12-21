@@ -71,7 +71,7 @@ export default function Builders() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", projectType: "", units: "", message: "", wantDocs: false });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
   const [heroIndex, setHeroIndex] = useState(0);
 
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function Builders() {
       setSubmitted(true);
     } catch (err) {
       console.error("Builders enquiry failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -556,7 +556,7 @@ export default function Builders() {
                 <input type="checkbox" checked={form.wantDocs} onChange={(e) => setForm({ ...form, wantDocs: e.target.checked })} className="w-4 h-4 rounded border-graphite bg-void text-primary focus:ring-primary/50" />
                 <span className="font-body text-sm text-silver">I'd like to receive sample documentation (BOQ, handover checklist, AMC structure)</span>
               </label>
-              {failed && <LeadErrorNotice />}
+              {failed && <LeadErrorNotice error={failed} />}
               <button type="submit" disabled={submitting} className="w-full py-4 font-body font-medium text-sm tracking-wider bg-[#FFFFFF] text-[#0A0A0A] rounded-sm hover:bg-[#F0F0F0] transition-colors disabled:opacity-50">
                 {submitting ? "Sending…" : "Submit Partnership Enquiry"}
               </button>

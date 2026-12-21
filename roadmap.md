@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Refuse junk phone numbers, emails and names on every enquiry form, in the saved-lead check and in MDash forwarding.
+- [ ] Add bot protection (hidden trap field and human check) to enquiry forms; waits on the owner's go-ahead for step 3.
 - [x] Capture city, budget, room type and approximate dimensions on both cinema website forms, retaining the existing MDash notification path.
 - [x] Check Google-native lead forms; none exist in the linked account, so no Google form was modified or added.
 - [x] Replace the bare missing-page screen with Qubix navigation and contact details; verify old home theatre links redirect without losing campaign tags.

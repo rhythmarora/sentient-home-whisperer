@@ -37,7 +37,7 @@ export default function BookingForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
 
   const toggleInterest = (i: string) => {
     setForm((prev) => ({
@@ -97,7 +97,7 @@ export default function BookingForm() {
       setSubmitted(true);
     } catch (err: any) {
       console.error("Booking request failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setLoading(false);
     }
@@ -257,7 +257,7 @@ export default function BookingForm() {
       {error && (
         <p className="font-body text-sm text-destructive">{error}</p>
       )}
-      {failed && <LeadErrorNotice />}
+      {failed && <LeadErrorNotice error={failed} />}
 
       <button
         type="submit"

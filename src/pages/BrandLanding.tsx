@@ -580,7 +580,7 @@ function BrandContactForm({ brand }: { brand: typeof brandPages[string] }) {
   const { toast } = useToast();
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -612,7 +612,7 @@ function BrandContactForm({ brand }: { brand: typeof brandPages[string] }) {
       setFormData({});
     } catch (err) {
       console.error("Brand enquiry failed:", err);
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -691,7 +691,7 @@ function BrandContactForm({ brand }: { brand: typeof brandPages[string] }) {
                   )}
                 </div>
               ))}
-              {failed && <LeadErrorNotice />}
+              {failed && <LeadErrorNotice error={failed} />}
               <button
                 type="submit"
                 disabled={submitting}

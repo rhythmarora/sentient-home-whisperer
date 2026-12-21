@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Lock, MessageCircle, Phone, Mail, Video, Send } from "lucide-react";
 import { submitLead } from "@/lib/leads";
 import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { emailProblem, nameProblem, phoneProblem } from "@/lib/contactChecks";
 
 type Step = { id: string; botMessage: string; options?: string[]; input?: string; special?: string };
 
@@ -35,6 +36,8 @@ export default function AIConsultant() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const leadSent = useRef(false);
   const [leadState, setLeadState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  const [leadError, setLeadError] = useState<unknown>(null);
+  const [inputError, setInputError] = useState("");
 
   const currentStep = conversationFlow[stepIndex];
 
@@ -73,6 +76,10 @@ export default function AIConsultant() {
   const handleInput = () => {
     if (!inputVal.trim()) return;
     const val = inputVal.trim();
+    // Junk contact details are stopped at the question, before the conversation moves on.
+    const problem = currentStep.id === "phone" ? phoneProblem(val) : currentStep.id === "email" ? emailProblem(val) : currentStep.id === "name" ? nameProblem(val) : null;
+    setInputError(problem ?? "");
+    if (problem) return;
     setUserData((prev) => ({ ...prev, [currentStep.id]: val }));
     setInputVal("");
     advanceStep(val);
@@ -112,6 +119,7 @@ export default function AIConsultant() {
       .then(() => setLeadState("saved"))
       .catch((err) => {
         console.error("Consultant lead failed:", err);
+        setLeadError(err);
         setLeadState("failed");
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -245,6 +253,10 @@ export default function AIConsultant() {
                   </motion.div>
                 )}
 
+                {currentStep.input && !responded && inputError && (
+                  <p role="alert" className="font-body text-xs text-destructive">{inputError}</p>
+                )}
+
                 {/* Privacy card */}
                 {currentStep.special === "privacy" && !responded && (
                   <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-5 rounded-lg bg-carbon border border-relax/30">
@@ -268,7 +280,7 @@ export default function AIConsultant() {
                 {/* Thank you */}
                 {currentStep.special === "thankyou" && leadState === "failed" && (
                   <div className="p-6 rounded-lg bg-carbon border border-graphite text-center">
-                    <LeadErrorNotice />
+                    <LeadErrorNotice error={leadError} />
                   </div>
                 )}
                 {currentStep.special === "thankyou" && (skipped || !userData.email || leadState === "saved") && (

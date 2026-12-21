@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/leads";
 import { trackContact } from "@/lib/tracking";
 import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
+import { contactProblem } from "@/lib/contactChecks";
 import { FormPrivacyNote } from "@/components/forms/FormPrivacyNote";
 
 const rhythmCredentials: Credential[] = [
@@ -569,7 +570,7 @@ function VisitSection() {
   const [whatsapp, setWhatsapp] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(false);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -579,6 +580,12 @@ function VisitSection() {
 
     if (!trimmedName || !trimmedPhone) {
       toast({ title: "Please fill in all fields", variant: "destructive" });
+      return;
+    }
+    // Checked before the WhatsApp tab opens, so a junk number never opens the chat.
+    const problem = contactProblem({ name: trimmedName, phone: trimmedPhone });
+    if (problem) {
+      toast({ title: problem, variant: "destructive" });
       return;
     }
 
@@ -609,7 +616,7 @@ function VisitSection() {
     } catch (err) {
       console.error("Visit request failed:", err);
       tab?.close();
-      setFailed(true);
+      setFailed(err);
     } finally {
       setSubmitting(false);
     }
@@ -685,7 +692,7 @@ function VisitSection() {
               >
                 {submitting ? "Sending…" : "Request a Private Visit"}
               </button>
-              {failed && <LeadErrorNotice className="text-center" />}
+              {failed && <LeadErrorNotice error={failed} className="text-center" />}
               {whatsappUrl ? (
                 <p className="font-body text-sm text-foreground text-center">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">
