@@ -108,6 +108,20 @@ describe("submitLead", () => {
     expect(fbq).toHaveBeenCalledWith("track", "Lead", { content_name: "Callback Request" });
   });
 
+  it("saves and forwards a below-₹15-lakh enquiry without counting it as an ad result", async () => {
+    await submitLead({ sourceForm: "Cinema Landing Form", name: "Asha", phone: "+919800000000", budgetRange: "Below ₹15 lakh" });
+    await vi.waitFor(() => expect(gtag).toHaveBeenCalledWith("event", "generate_lead", { form: "Cinema Landing Form", send_to: "G-5NGBRRTGZH" }));
+    expect(insert).toHaveBeenCalledTimes(1);
+    expect(invoke).toHaveBeenCalledWith("notify-lead", expect.objectContaining({ body: expect.objectContaining({ budget_range: "Below ₹15 lakh" }) }));
+    expect(gtag).not.toHaveBeenCalledWith("event", "conversion", expect.anything());
+    expect(fbq).not.toHaveBeenCalledWith("track", "Lead", expect.anything());
+  });
+
+  it("counts a ₹15–30 lakh enquiry as an ad result", async () => {
+    await submitLead({ sourceForm: "Cinema Landing Form", name: "Asha", phone: "+919800000000", budgetRange: "₹15–30 lakh" });
+    await vi.waitFor(() => expect(gtag).toHaveBeenCalledWith("event", "conversion", { send_to: "AW-18644713826/Fy3-COHMudAdEOKCv7pF" }));
+  });
+
   it("saves an opted-out enquiry without click identifiers or conversion events", async () => {
     vi.mocked(canTrack).mockResolvedValue(false);
     window.sessionStorage.setItem("qubix_attribution", JSON.stringify({ gclid: "old-click", fbclid: "old-meta" }));

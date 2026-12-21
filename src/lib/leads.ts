@@ -33,6 +33,9 @@ const clean = (value: string | undefined, max: number): string | null => {
  * Throws when the lead could not be saved — callers show the success state only after it resolves.
  * Throws LeadValidationError, before anything is saved or counted, when the contact details are junk.
  */
+/** Budget answer below the smallest project Qubix takes on; such enquiries are not counted as ad results. */
+export const BELOW_MINIMUM_BUDGET = "Below ₹15 lakh";
+
 export async function submitLead(input: LeadInput): Promise<void> {
   const problem = contactProblem(input);
   if (problem) throw new LeadValidationError(problem);
@@ -71,7 +74,8 @@ export async function submitLead(input: LeadInput): Promise<void> {
   if (error) throw new Error(error.message || "Lead could not be saved");
 
   // 2. Conversion events — only for leads someone can follow up on.
-  if (row.phone || row.email) void trackLead(input.sourceForm);
+  //    A budget below the minimum project size is saved and sent to the team, but not reported as an ad result.
+  if (row.phone || row.email) void trackLead(input.sourceForm, row.budget_range !== BELOW_MINIMUM_BUDGET);
 
   // 3. Notify the sales team (non-blocking: the lead is already saved).
   supabase.functions

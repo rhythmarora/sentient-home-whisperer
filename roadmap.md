@@ -28,3 +28,9 @@
 - [ ] Review the campaign's ad approval and first results around 10 Jan 2027; waits on Google's review and serving days.
 
 - [x] Add and verify regional cookie choices, Google Ads saved-enquiry measurement, permission-aware GA4/Meta and a permanent Cookie settings control.
+
+- [x] Limit the Home theatre Bangalore campaign to people physically in Bengaluru and block the 49 poorest sites seen on 20 Dec (21 Dec 2026).
+- [x] Stop counting below-₹15-lakh enquiries as Google Ads results while still saving and forwarding them.
+- [ ] Block mobile apps for the campaign; Google refused the app-group block through this connection, so it waits on another route or the owner setting it in Google Ads.
+- [ ] Re-check where the ads showed after a full day with the blocks (from 23 Dec 2026) and block new poor sites.
+- [ ] Publish the site so the cinema qualification questions and the low-budget rule go live; waits on the owner.

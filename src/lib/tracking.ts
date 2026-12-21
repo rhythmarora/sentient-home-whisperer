@@ -79,14 +79,18 @@ export async function trackPage(path: string): Promise<void> {
 
 export type ContactMethod = "whatsapp" | "phone";
 
-export async function trackLead(sourceForm: string): Promise<void> {
+/**
+ * countAsAdResult false keeps the enquiry out of Google Ads results (below the minimum project budget),
+ * so bidding does not learn from it. Analytics still records it.
+ */
+export async function trackLead(sourceForm: string, countAsAdResult = true): Promise<void> {
   // Snapshot permission at outcome time: blocked outcomes are never replayed after acceptance.
   const analytics = await canTrack("analytics");
   const advertising = await permitsOrdinaryAds();
   try {
     await initialiseTracking();
     if (analytics && await canTrack("analytics")) window.gtag?.("event", "generate_lead", { form: sourceForm, send_to: GA_ID });
-    if (advertising && await permitsOrdinaryAds()) {
+    if (countAsAdResult && advertising && await permitsOrdinaryAds()) {
       window.gtag?.("event", "conversion", { send_to: GOOGLE_ADS_ENQUIRY });
       window.fbq?.("track", "Lead", { content_name: sourceForm });
     }

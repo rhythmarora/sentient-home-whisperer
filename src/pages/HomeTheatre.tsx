@@ -45,7 +45,7 @@ import cediaCertified from "@/assets/credentials/cedia-certified.png.asset.json"
 import cediaRp22 from "@/assets/credentials/cedia-rp22.webp.asset.json";
 import cediaCpd from "@/assets/credentials/cedia-cpd.webp.asset.json";
 import pvaLogo from "@/assets/credentials/pva-logo.png.asset.json";
-import { submitLead, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
+import { submitLead, BELOW_MINIMUM_BUDGET, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF, SUPPORT_WHATSAPP_HREF } from "@/lib/leads";
 import { OFFICE_STREET, OFFICE_PIN, OFFICE_MAPS_URL } from "@/lib/business";
 import { LeadErrorNotice } from "@/components/forms/LeadErrorNotice";
 import { NAME_MESSAGE, PHONE_MESSAGE, nameProblem, phoneProblem } from "@/lib/contactChecks";
@@ -354,7 +354,7 @@ const faqs = [
   },
 ];
 
-const cinemaBudgets = ["Below ₹15 lakh", "₹15–30 lakh", "₹30–60 lakh", "₹60 lakh–₹1 crore", "₹1–3 crore", "₹3 crore+", "Need guidance"] as const;
+const cinemaBudgets = [BELOW_MINIMUM_BUDGET, "₹15–30 lakh", "₹30–60 lakh", "₹60 lakh–₹1 crore", "₹1–3 crore", "₹3 crore+", "Need guidance"] as const;
 const cinemaRooms = ["Dedicated cinema", "Media room", "Living room", "Need guidance"] as const;
 const cinemaEnquirySchema = z.object({
   name: z.string().trim().min(1, NAME_MESSAGE).max(100).refine(value => !nameProblem(value), NAME_MESSAGE),
