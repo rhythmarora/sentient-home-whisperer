@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Capture city, budget, room type and approximate dimensions on both cinema website forms, retaining the existing MDash notification path.
+- [x] Check Google-native lead forms; none exist in the linked account, so no Google form was modified or added.
 - [x] Replace the bare missing-page screen with Qubix navigation and contact details; verify old home theatre links redirect without losing campaign tags.
 - [x] Restructure the cinema landing page around the complete offering, real project proof and an inline “Discuss my cinema project” enquiry; keep the existing opening photo.
 - [x] Verify cinema enquiries save with campaign tracking, show success only after saving, and reach the existing notification path.

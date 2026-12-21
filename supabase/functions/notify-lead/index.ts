@@ -25,7 +25,11 @@ const LeadSchema = z
     utm_content: text(500),
     gclid: text(500),
     fbclid: text(500),
-    metadata: z.record(z.string().max(100), z.unknown()).nullish(),
+    metadata: z.object({
+      city: z.string().trim().min(2).max(100).optional(),
+      room_type: z.enum(['Dedicated cinema', 'Media room', 'Living room', 'Need guidance']).optional(),
+      room_size: z.string().trim().min(1).max(100).optional(),
+    }).catchall(z.unknown()).nullish(),
   })
   .refine((v) => !!(v.source_form || v.source), { message: 'source_form is required', path: ['source_form'] });
 

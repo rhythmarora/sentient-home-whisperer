@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { z } from "zod";
 import { Link } from "react-router-dom";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
@@ -352,23 +353,49 @@ const faqs = [
   },
 ];
 
+const cinemaBudgets = ["Below ₹15 lakh", "₹15–30 lakh", "₹30–60 lakh", "₹60 lakh–₹1 crore", "₹1–3 crore", "₹3 crore+", "Need guidance"] as const;
+const cinemaRooms = ["Dedicated cinema", "Media room", "Living room", "Need guidance"] as const;
+const cinemaEnquirySchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name.").max(100),
+  phone: z.string().trim().regex(/^[+\d\s()-]{7,30}$/, "Please enter a valid phone number."),
+  city: z.string().trim().min(2, "Please enter your project city.").max(100),
+  budget: z.enum(cinemaBudgets),
+  roomType: z.enum(cinemaRooms),
+  roomSize: z.string().trim().min(1, "Enter approximate dimensions, or write Not sure yet.").max(100),
+  message: z.string().trim().max(1500),
+});
+
 export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sourceForm?: string } = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [validationError, setValidationError] = useState("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
     const values = new FormData(event.currentTarget);
+    const parsed = cinemaEnquirySchema.safeParse({
+      name: values.get("name"), phone: values.get("phone"), city: values.get("city"),
+      budget: values.get("budget"), roomType: values.get("room_type"),
+      roomSize: values.get("room_size"), message: values.get("message") ?? "",
+    });
+    setValidationError("");
+    if (!parsed.success) {
+      setValidationError(parsed.error.issues[0].message);
+      return;
+    }
+    const answers = parsed.data;
     setSubmitting(true);
     setFailed(false);
     try {
       await submitLead({
         sourceForm,
-        name: String(values.get("name") ?? ""),
-        phone: String(values.get("phone") ?? ""),
-        message: String(values.get("message") ?? ""),
+        name: answers.name,
+        phone: answers.phone,
+        budgetRange: answers.budget,
+        details: { city: answers.city, room_type: answers.roomType, room_size: answers.roomSize },
+        message: [`Project city: ${answers.city}`, `Planned budget: ${answers.budget}`, `Room type: ${answers.roomType}`, `Approximate room size: ${answers.roomSize}`, answers.message].filter(Boolean).join("\n"),
         interest: "cinema",
       });
       setSubmitted(true);
@@ -404,10 +431,34 @@ export function CinemaEnquiryForm({ sourceForm = "Cinema Landing Form" }: { sour
           <input id="cinema-phone" name="phone" type="tel" required autoComplete="tel" maxLength={30} className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
         </div>
         <div>
+          <label htmlFor="cinema-city" className="block font-body text-sm mb-2">Project city</label>
+          <input id="cinema-city" name="city" required maxLength={100} placeholder="City where your project is located" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+        <div>
+          <label htmlFor="cinema-budget" className="block font-body text-sm mb-2">Planned budget</label>
+          <select id="cinema-budget" name="budget" required defaultValue="" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="" disabled>Select a budget</option>
+            {cinemaBudgets.map(value => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="cinema-room-type" className="block font-body text-sm mb-2">Room type</label>
+          <select id="cinema-room-type" name="room_type" required defaultValue="" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="" disabled>Select your room type</option>
+            {cinemaRooms.map(value => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="cinema-room-size" className="block font-body text-sm mb-2">Approximate room size</label>
+          <input id="cinema-room-size" name="room_size" required maxLength={100} placeholder="e.g. 20 × 15 feet, or Not sure yet" aria-describedby="cinema-room-size-help" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary" />
+          <p id="cinema-room-size-help" className="mt-2 font-body text-xs text-muted-foreground">Length × width, with units. Add ceiling height if known.</p>
+        </div>
+        <div>
           <label htmlFor="cinema-message" className="block font-body text-sm mb-2">Tell us about your room <span className="text-muted-foreground">(optional)</span></label>
-          <textarea id="cinema-message" name="message" rows={2} maxLength={2000} placeholder="A dedicated cinema, a family media room, or an upgrade…" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-y" />
+          <textarea id="cinema-message" name="message" rows={2} maxLength={1500} placeholder="Seating, construction stage, or anything else we should know…" className="w-full rounded-sm border border-border bg-card px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-y" />
         </div>
       </div>
+      {validationError && <p role="alert" className="mt-4 font-body text-sm text-foreground">{validationError}</p>}
       {failed && <LeadErrorNotice className="mt-4" />}
       <button type="submit" disabled={submitting} className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 font-body text-sm font-medium hover:bg-foreground/90 disabled:opacity-60">{submitting ? "Sending your request…" : "Discuss my cinema project"}<ArrowRight className="h-4 w-4" /></button>
       <FormPrivacyNote className="mt-4" />

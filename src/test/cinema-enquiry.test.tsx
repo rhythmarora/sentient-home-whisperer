@@ -13,15 +13,39 @@ import { CinemaEnquiryForm } from "@/pages/HomeTheatre";
 beforeEach(() => { submitLead.mockReset(); });
 afterEach(cleanup);
 
-function fillAndSubmit() {
+function fillAndSubmit(submit = true) {
   render(<MemoryRouter><CinemaEnquiryForm /></MemoryRouter>);
   fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Asha" } });
   fireEvent.change(screen.getByLabelText("Phone number"), { target: { value: "+919800000000" } });
+  fireEvent.change(screen.getByLabelText("Project city"), { target: { value: "Bangalore" } });
+  fireEvent.change(screen.getByLabelText("Planned budget"), { target: { value: "₹30–60 lakh" } });
+  fireEvent.change(screen.getByLabelText("Room type"), { target: { value: "Dedicated cinema" } });
+  fireEvent.change(screen.getByLabelText("Approximate room size"), { target: { value: "20 × 15 feet" } });
   fireEvent.change(screen.getByLabelText(/Tell us about your room/), { target: { value: "A cinema for six in our Bangalore home" } });
-  fireEvent.submit(screen.getByRole("form", { name: "Cinema enquiry" }));
+  if (submit) fireEvent.submit(screen.getByRole("form", { name: "Cinema enquiry" }));
 }
 
 describe("cinema project enquiries", () => {
+  it("blocks submission without a project city", () => {
+    fillAndSubmit(false);
+    fireEvent.change(screen.getByLabelText("Project city"), { target: { value: "" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Cinema enquiry" }));
+    expect(submitLead).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Please enter your project city.");
+  });
+
+  it("accepts explicit uncertainty about budget, room type and size", async () => {
+    fillAndSubmit(false);
+    fireEvent.change(screen.getByLabelText("Planned budget"), { target: { value: "Need guidance" } });
+    fireEvent.change(screen.getByLabelText("Room type"), { target: { value: "Need guidance" } });
+    fireEvent.change(screen.getByLabelText("Approximate room size"), { target: { value: "Not sure yet" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Cinema enquiry" }));
+    await waitFor(() => expect(submitLead).toHaveBeenCalledWith(expect.objectContaining({
+      budgetRange: "Need guidance",
+      details: { city: "Bangalore", room_type: "Need guidance", room_size: "Not sure yet" },
+    })));
+  });
+
   it("sends the project details through the shared lead path with cinema interest", async () => {
     submitLead.mockResolvedValue(undefined);
     fillAndSubmit();
@@ -29,7 +53,9 @@ describe("cinema project enquiries", () => {
       sourceForm: "Cinema Landing Form",
       name: "Asha",
       phone: "+919800000000",
-      message: "A cinema for six in our Bangalore home",
+      budgetRange: "₹30–60 lakh",
+      details: { city: "Bangalore", room_type: "Dedicated cinema", room_size: "20 × 15 feet" },
+      message: "Project city: Bangalore\nPlanned budget: ₹30–60 lakh\nRoom type: Dedicated cinema\nApproximate room size: 20 × 15 feet\nA cinema for six in our Bangalore home",
       interest: "cinema",
     }));
   });

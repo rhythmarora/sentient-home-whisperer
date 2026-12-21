@@ -54,6 +54,13 @@ describe("campaign attribution", () => {
 });
 
 describe("submitLead", () => {
+  it("keeps cinema qualification in the saved row and notification payload", async () => {
+    const details = { city: "Bangalore", room_type: "Media room", room_size: "20 × 15 feet" };
+    await submitLead({ sourceForm: "Cinema Landing Form", phone: "+919800000000", budgetRange: "₹30–60 lakh", details });
+    expect(insert.mock.calls[0][0]).toMatchObject({ budget_range: "₹30–60 lakh", metadata: details });
+    expect(invoke).toHaveBeenCalledWith("notify-lead", expect.objectContaining({ body: expect.objectContaining({ budget_range: "₹30–60 lakh", metadata: details }) }));
+  });
+
   it("saves the message, interest, form name and campaign tags with the lead", async () => {
     await captureAttribution("?utm_source=google&utm_campaign=cinema&gclid=G123");
     await submitLead({
