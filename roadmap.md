@@ -37,3 +37,7 @@
 
 - [x] Created two Google Search campaigns on 21 Dec 2026, "Meyer Sound home theatre" (24652113738) and "Crestron home automation" (24663370684): ₹500 a day each, Bengaluru only, switched on. Review around 11 Jan 2027.
 - [ ] Waiting on the owner: correct the shared enquiry-section wording on brand pages ("India's only <brand> demonstration space ... Constellation"), which is wrong on the Crestron page.
+
+## 2026 year in review
+- [ ] Get the owner's approval of the highlights
+- [ ] Design matching Instagram Stories (9:16) and carousel (4:5), save in Files
