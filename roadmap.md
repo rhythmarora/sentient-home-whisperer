@@ -39,5 +39,6 @@
 - [ ] Waiting on the owner: correct the shared enquiry-section wording on brand pages ("India's only <brand> demonstration space ... Constellation"), which is wrong on the Crestron page.
 
 ## 2026 year in review
-- [ ] Get the owner's approval of the highlights
-- [ ] Design matching Instagram Stories (9:16) and carousel (4:5), save in Files
+- [x] Get the owner's approval of the highlights
+- [x] Design matching Instagram Stories (9:16) and carousel (4:5), save in Files
+- [ ] Post the recap, waiting on who should post it (owner)
